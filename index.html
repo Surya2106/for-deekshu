@@ -303,10 +303,14 @@
   .ended { position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.5em; font-weight: 800; background: oklch(0.12 0.03 288 / .88); border-radius: .8em; opacity: 0; transition: opacity .4s ease; }
   .ended.on { opacity: 1; }
 
-  /* 9 heart */
-  .heart { width: 14em; }
-  .heart path { fill: oklch(0.6 0.21 20 / calc(var(--q) * 1.5 - .5)); stroke: oklch(0.7 0.19 20); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--q) * 100); }
-  .heart { transform: scale(calc(.9 + var(--q) * .12)); }
+  /* attendance streak */
+  .streak { display: grid; gap: .5em; padding: 1.3em 1.4em; border-radius: .9em; background: oklch(0.19 0.04 288); color: oklch(0.97 0.01 290);
+    box-shadow: 0 1.6em 3em oklch(0.05 0.04 290 / .7), inset 0 0 0 1px oklch(0.55 0.1 290 / .35); }
+  .streak .cells { display: grid; grid-template-rows: repeat(7, 1fr); grid-auto-flow: column; gap: .22em; margin-bottom: .5em; }
+  .streak .cells i { width: .78em; height: .78em; border-radius: .18em; background: oklch(0.3 0.06 288); transition: background .35s ease, transform .35s var(--out-expo); }
+  .streak .cells i.on { background: var(--marigold); transform: scale(1.08); }
+  .streak .cells i.on.l2 { background: oklch(0.7 0.15 70); } .streak .cells i.on.l3 { background: oklch(0.9 0.13 95); }
+  .streak b { font-size: 1.15em; } .streak span { font-size: .9em; color: oklch(0.84 0.05 290); }
 
   /* crown */
   .crown { width: 17em; overflow: visible; transform: translateY(calc((1 - var(--q)) * -2em)) rotate(calc((1 - var(--q)) * -8deg)); filter: drop-shadow(0 0 calc(var(--q) * 1.6em) oklch(0.82 0.16 84 / .7)); }
@@ -378,7 +382,7 @@
       <span class="env-back"></span>
       <span class="flap" id="flap"><i></i></span>
       <span class="slot"><span class="peek" id="peek" aria-hidden="true"><span class="lh"><span class="lh-in">
-        <span class="lh-top"><b>Offer letter</b><i>No. 001 of 2027</i></span>
+        <span class="lh-top"><b>Offer letter</b><i>2027</i></span>
         <span class="row"><span class="lab">Offered to</span><span class="pen">Deeksha Jagarlamudi</span></span>
         <span class="row"><span class="lab">Position</span><span class="pen">Python AI Engineer</span></span>
         <span class="row"><span class="lab">Starting</span><span class="pen">1st January 2027</span></span>
@@ -426,7 +430,7 @@
       <section class="ch solo short" data-scene="offer" aria-label="The offer">
         <div class="stage">
           <div class="card">
-            <p class="kick">Offer letter, no. 001 of 2027</p>
+            <p class="kick">Offer letter</p>
             <h2>Dear Deekshu, this one has your name on it</h2>
             <div class="body">
 
@@ -444,7 +448,7 @@
       <section class="ch " data-scene="switch" aria-label="The switch">
         <div class="stage">
           <div class="card">
-            <p class="kick">1. The switch</p>
+            <p class="kick">The switch</p>
             <h2>Switching domains is not at all an easy thing</h2>
             <div class="body">
             <p class="ln">You started in HR</p>
@@ -467,7 +471,7 @@
       <section class="ch " data-scene="clock" aria-label="The routine">
         <div class="stage">
           <div class="card">
-            <p class="kick">2. The routine</p>
+            <p class="kick">The routine</p>
             <h2>Office five days a week, then class at 7 or 8 PM</h2>
             <div class="body">
             <p class="ln">You started from zero</p>
@@ -490,16 +494,16 @@
         </div>
       </section>
 
-      <section class="ch " data-scene="code" aria-label="The OOP surprise">
+      <section class="ch " data-scene="code" aria-label="The OOPS surprise">
         <div class="stage">
           <div class="card">
-            <p class="kick">3. The OOP surprise</p>
-            <h2>Then came OOP, and you blew me away</h2>
+            <p class="kick">The OOPS surprise</p>
+            <h2>Then came OOPS, and you blew me away</h2>
             <div class="body">
-            <p class="ln">I think OOP is the hardest thing to learn in Python</p>
+            <p class="ln">I think OOPS is the hardest thing to learn in Python</p>
             <p class="ln gap">But you learned it</p>
             <p class="ln">You debugged the programs</p>
-            <p class="ln">You wrote OOP code in such a simple way</p>
+            <p class="ln">You wrote OOPS code in such a simple way</p>
             <p class="ln gap"><strong>I was really, really surprised, I was just blown away</strong></p>
             </div>
           </div>
@@ -515,8 +519,8 @@
         <span class="kw">return</span> <span class="st">f"{topic}: done"</span>
 
 me = <span class="cl">Deekshu</span>()
-<span class="fn">print</span>(me.learn(<span class="st">"OOP"</span>))</pre>
-              <span class="out pop" data-at=".84" data-snd="pop">&gt; OOP: done</span>
+<span class="fn">print</span>(me.learn(<span class="st">"OOPS"</span>))</pre>
+              <span class="out pop" data-at=".84" data-snd="pop">&gt; OOPS: done</span>
             </div>
           </div>
         </div>
@@ -525,7 +529,7 @@ me = <span class="cl">Deekshu</span>()
       <section class="ch " data-scene="quiz" aria-label="The quizzes">
         <div class="stage">
           <div class="card">
-            <p class="kick">4. The quizzes</p>
+            <p class="kick">The quizzes</p>
             <h2>You always scored above 90%</h2>
             <div class="body">
             <p class="ln">I used to give you quizzes in between</p>
@@ -548,7 +552,7 @@ me = <span class="cl">Deekshu</span>()
       <section class="ch " data-scene="swag" aria-label="The swag">
         <div class="stage">
           <div class="card">
-            <p class="kick">5. The swag</p>
+            <p class="kick">The swag</p>
             <h2>And then, the swag</h2>
             <div class="body">
             <p class="ln">Whenever a program ran perfectly</p>
@@ -572,7 +576,7 @@ me = <span class="cl">Deekshu</span>()
       <section class="ch " data-scene="chat" aria-label="The excuses">
         <div class="stage">
           <div class="card">
-            <p class="kick">6. The excuses</p>
+            <p class="kick">The excuses</p>
             <h2>Your excuses were very cute</h2>
             <div class="body">
             <p class="ln">Some evenings my phone lit up like this</p>
@@ -598,7 +602,7 @@ me = <span class="cl">Deekshu</span>()
       <section class="ch " data-scene="strict" aria-label="The strict teacher">
         <div class="stage">
           <div class="card">
-            <p class="kick">7. The strict teacher</p>
+            <p class="kick">The strict teacher</p>
             <h2>And I was always pushing you from behind</h2>
             <div class="body">
             <p class="ln">Some days I said it very strictly, you need to attend the class</p>
@@ -626,7 +630,7 @@ me = <span class="cl">Deekshu</span>()
       <section class="ch " data-scene="next" aria-label="What happened next">
         <div class="stage">
           <div class="card">
-            <p class="kick">8. What happened next</p>
+            <p class="kick">What happened next</p>
             <h2>What happened next was always mixed</h2>
             <div class="body">
             <p class="ln">Some days you got angry and left the class even before me</p>
@@ -649,10 +653,10 @@ me = <span class="cl">Deekshu</span>()
         </div>
       </section>
 
-      <section class="ch short" data-scene="heart" aria-label="Sorry, and thank you">
+      <section class="ch short" data-scene="streak" aria-label="Sorry, and thank you">
         <div class="stage">
           <div class="card">
-            <p class="kick">9. Sorry, and thank you</p>
+            <p class="kick">Sorry, and thank you</p>
             <h2>I am sorry for the harsh days</h2>
             <div class="body">
             <p class="ln">I was strict only because I believe in you</p>
@@ -663,7 +667,7 @@ me = <span class="cl">Deekshu</span>()
             </div>
           </div>
           <div class="gfx" aria-hidden="true">
-            <svg class="heart" viewBox="0 0 100 92"><path pathLength="100" d="M50 86 C20 62 4 46 4 28 C4 14 15 4 28 4 C38 4 46 10 50 18 C54 10 62 4 72 4 C85 4 96 14 96 28 C96 46 80 62 50 86 Z"/></svg>
+            <div class="streak tilt"><div class="cells"></div><b>More than a year of evenings</b><span>You showed up, with your full heart</span></div>
           </div>
         </div>
       </section>
@@ -671,7 +675,7 @@ me = <span class="cl">Deekshu</span>()
       <section class="ch " data-scene="feast" aria-label="The joining bonus">
         <div class="stage">
           <div class="card">
-            <p class="kick">10. The joining bonus</p>
+            <p class="kick">The joining bonus</p>
             <h2>One big, big chicken party</h2>
             <div class="body">
             <p class="ln">You prayed that you would not eat chicken until you get your job</p>
@@ -693,7 +697,7 @@ me = <span class="cl">Deekshu</span>()
       <section class="ch " data-scene="manifest" aria-label="Straight from my heart">
         <div class="stage">
           <div class="card">
-            <p class="kick">11. Straight from my heart</p>
+            <p class="kick">Straight from my heart</p>
             <h2>You worked very hard for this</h2>
             <div class="body">
             <p class="ln">Now it is time for you to begin your new journey</p>
@@ -725,12 +729,12 @@ me = <span class="cl">Deekshu</span>()
       <section class="ch " data-scene="crown" aria-label="The crown">
         <div class="stage">
           <div class="card">
-            <p class="kick">12. The crown</p>
-            <h2>A king never hands you the crown directly</h2>
+            <p class="kick">The crown</p>
+            <h2>God never hands you the crown directly</h2>
             <div class="body">
             <p class="ln">Actor Satyadev said something I really believe in</p>
-            <p class="ln">When a king decides to give you the crown, he does not hand it to you directly</p>
-            <p class="ln">He gives you a war</p>
+            <p class="ln">When God decides to give you the crown, He does not hand it to you directly</p>
+            <p class="ln">He gives you a war first</p>
             <p class="ln">Only when you win that war, the crown is yours</p>
             <p class="ln gap">This year of office, classes and hurdles is your war</p>
             <p class="ln">And I strongly believe you have the guts, the capability and the self-belief to go all out in it</p>
@@ -747,12 +751,13 @@ me = <span class="cl">Deekshu</span>()
       <section class="ch solo last" data-scene="sign" aria-label="Sign here">
         <div class="stage">
           <div class="card" id="signCard">
-            <p class="kick">13. Sign here</p>
-            <h2>Happy New Year, Deekshu</h2>
+            <p class="kick">Sign here</p>
+            <h2>Now go and take what is yours, Deekshu</h2>
             <div class="body">
 
             </div>
             <p class="ln on" style="margin-top:1.1em">These words are straight from my heart</p>
+            <p class="ln on">I will be right behind you, pushing, like always</p>
             <p class="ln on">If you accept, sign below</p>
             <div class="signs">
               <span class="who"><small>Offered by</small><span class="line"><span class="sig">Your Suuuu</span></span></span>
@@ -845,9 +850,22 @@ me = <span class="cl">Deekshu</span>()
     },
     code: typeTo,
     manifest: typeTo,
+    streak: function (p, ch) {
+      var cells = ch.querySelector('.cells').children, n = Math.round(clamp01((p - 0.05) / 0.7) * cells.length);
+      if (n === ch._lit) return;
+      for (var k = 0; k < cells.length; k++) cells[k].classList.toggle('on', k < n);
+      if (n > (ch._lit || 0)) snd('key');
+      ch._lit = n;
+    },
     quiz: function (p, ch) { ch.querySelector('.score').textContent = Math.round(clamp01((p - 0.1) / 0.68) * 100); },
     next: function (p, ch) { ch.querySelector('.state').textContent = p >= 0.72 ? 'class resumed' : 'is calling'; }
   };
+
+  // attendance cells, like a contribution graph
+  (function () {
+    var box = document.querySelector('.streak .cells');
+    for (var k = 0; k < 7 * 24; k++) { var c = document.createElement('i'); var r = Math.random(); if (r < .25) c.className = 'l2'; else if (r < .45) c.className = 'l3'; box.appendChild(c); }
+  })();
 
   // chicken rain pieces
   (function () {
