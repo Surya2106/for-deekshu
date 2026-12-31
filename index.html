@@ -415,48 +415,96 @@
   .giftScene .lead { font: 700 1.5em/1.2 var(--print-face); margin: 0; text-wrap: balance; transition: opacity .4s ease; }
   .giftScene .tap { font: 400 1.05em/1.3 var(--pen-face); margin: 0; color: var(--marigold); transition: opacity .3s ease; }
   .giftScene.opened .lead, .giftScene.opened .tap { opacity: 0; }
-  .gbox { position: relative; font-size: 1.25em; margin-top: 1.4em; width: 9em; height: 8.6em; border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation;
-    animation: floaty 3.2s ease-in-out infinite; -webkit-tap-highlight-color: transparent; }
-  .gbox:focus-visible { outline: 2px solid var(--marigold); outline-offset: 10px; border-radius: .6em; }
-  .gbox i { position: absolute; display: block; }
-  .gbox .shadow { left: 12%; right: 12%; bottom: -1.5em; height: .9em; border-radius: 50%; background: oklch(0.1 0.05 290 / .55); filter: blur(6px); animation: shade 3.2s ease-in-out infinite; }
-  .gbox .base { left: 6%; right: 6%; bottom: 0; height: 66%; border-radius: .35em;
-    background: linear-gradient(100deg, oklch(0.86 0.15 88) 0%, oklch(0.78 0.16 80) 45%, oklch(0.66 0.14 70) 100%);
-    box-shadow: inset 0 -.5em .9em oklch(0.5 0.12 65 / .45), inset 0 .5em .5em oklch(0.4 0.1 60 / .35); }
-  .gbox .base::before, .gbox .lid::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 20%; translate: -50% 0;
-    background: linear-gradient(90deg, oklch(0.58 0.22 22), oklch(0.48 0.2 20)); }
-  .gbox .lidwrap { left: 0; right: 0; top: 14%; height: 24%; transform-origin: 50% 100%; }
-  .gbox .lid { inset: 0; border-radius: .35em;
-    background: linear-gradient(100deg, oklch(0.9 0.15 90) 0%, oklch(0.82 0.16 82) 45%, oklch(0.7 0.15 72) 100%);
-    box-shadow: 0 .25em .4em oklch(0.3 0.1 60 / .35); }
-  .gbox .bow { left: 50%; top: -78%; width: 56%; height: 80%; translate: -50% 0;
-    background: radial-gradient(circle at 50% 92%, oklch(0.5 0.21 21) 0 .42em, transparent .45em); }
-  .gbox .bow::before, .gbox .bow::after { content: ""; position: absolute; bottom: 6%; width: 50%; height: 78%; box-sizing: border-box;
-    border: .42em solid oklch(0.56 0.22 22); border-radius: 50% 50% 46% 46%; }
-  .gbox .bow::before { right: 50%; transform: rotate(-38deg); transform-origin: 100% 100%; }
-  .gbox .bow::after { left: 50%; transform: rotate(38deg); transform-origin: 0 100%; }
-  .gbox .glow { left: 10%; right: 10%; bottom: 60%; height: 0; border-radius: 50% 50% 0 0;
-    background: linear-gradient(0deg, oklch(0.95 0.12 95 / .9), transparent); opacity: 0; }
-  .giftScene.opened .gbox { animation: none; cursor: default; }
-  .giftScene.opened .gbox .shadow { animation: none; }
-  .giftScene.shake .gbox { animation: shakeBox .55s ease-in-out; }
-  .giftScene.opened .lidwrap { animation: lidFly 1.5s cubic-bezier(.16,1,.3,1) forwards; }
-  .giftScene.opened .glow { animation: glowUp 1.6s ease-out forwards; }
+  .giftScene { overflow: hidden; }
+  .gbox { position: relative; width: 14em; height: 15em; margin-top: .4em; cursor: pointer; perspective: 46em; perspective-origin: 50% 30%;
+    font-size: clamp(15px, 4.6vw, 22px); touch-action: manipulation; -webkit-tap-highlight-color: transparent; outline: 0; user-select: none; -webkit-user-select: none; }
+  .gbox:focus-visible .halo { box-shadow: 0 0 0 2px var(--marigold); }
+  .gbox span, .gbox i, .gbox b { position: absolute; display: block; }
+  .gbox .halo { left: 50%; top: 56%; width: 15em; height: 15em; translate: -50% -50%; border-radius: 50%;
+    background: radial-gradient(circle, oklch(0.85 0.15 88 / .38) 0%, oklch(0.7 0.18 60 / .12) 45%, transparent 68%); animation: halo 3.4s ease-in-out infinite; }
+  .gbox .shadow { left: 50%; bottom: .2em; width: 9em; height: 1.3em; translate: -50% 0; border-radius: 50%; background: oklch(0.08 0.04 290 / .7); filter: blur(7px); animation: shade 3.4s ease-in-out infinite; }
+  .gbox .spark { color: oklch(0.95 0.1 95); font: 400 1.1em/1 var(--print-face); animation: twinkle 2.2s ease-in-out infinite; }
+  .gbox .spark:nth-of-type(1) { left: 4%; top: 22%; }
+  .gbox .spark:nth-of-type(2) { right: 2%; top: 34%; animation-delay: .7s; font-size: .8em; }
+  .gbox .spark:nth-of-type(3) { left: 12%; bottom: 20%; animation-delay: 1.3s; font-size: .7em; }
+  .gbox .spark:nth-of-type(4) { right: 12%; top: 8%; animation-delay: 1.8s; font-size: .9em; }
+  .gbox .flt, .gbox .rig, .gbox .cube, .gbox .lid3 { left: 50%; top: 62%; width: 0; height: 0; transform-style: preserve-3d; }
+  .gbox .rig, .gbox .cube { left: 0; top: 0; }
+  .gbox .flt { animation: floaty 3.4s ease-in-out infinite; }
+  .gbox .cube { transform: rotateX(-24deg) rotateY(-34deg); animation: sway 6s ease-in-out infinite alternate; }
+  /* box body: 8em wide and deep, 6em tall */
+  .gbox .f { left: -4em; top: -3em; width: 8em; height: 6em; backface-visibility: hidden;
+    background: linear-gradient(oklch(0 0 0 / var(--sh, 0)), oklch(0 0 0 / var(--sh, 0))),
+      linear-gradient(90deg, transparent 39%, oklch(0.5 0.21 22) 39%, oklch(0.6 0.23 25) 50%, oklch(0.5 0.21 22) 61%, transparent 61%),
+      linear-gradient(180deg, oklch(0.87 0.16 90), oklch(0.76 0.17 80));
+    box-shadow: inset 0 0 0 1px oklch(1 0 0 / .14), inset 0 1.1em 1em -0.6em oklch(0.35 0.1 60 / .55); }
+  .gbox .f1 { transform: translateZ(4em); }
+  .gbox .f2 { transform: rotateY(90deg) translateZ(4em); --sh: .2; }
+  .gbox .f3 { transform: rotateY(180deg) translateZ(4em); --sh: .3; }
+  .gbox .f4 { transform: rotateY(-90deg) translateZ(4em); --sh: .2; }
+  .gbox .in { left: -4em; top: -4em; width: 8em; height: 8em; transform: rotateX(90deg) translateZ(2.7em);
+    background: radial-gradient(circle, oklch(0.99 0.06 100) 0%, oklch(0.9 0.16 92) 45%, oklch(0.6 0.15 70) 100%); }
+  /* lid: 8.8em wide and deep, 1.8em tall */
+  .gbox .lid3 { left: 0; top: 0; transform: translateY(-3.5em); }
+  .gbox .l { left: -4.4em; top: -.9em; width: 8.8em; height: 1.8em; backface-visibility: hidden;
+    background: linear-gradient(oklch(0 0 0 / var(--sh, 0)), oklch(0 0 0 / var(--sh, 0))),
+      linear-gradient(90deg, transparent 40%, oklch(0.52 0.22 22) 40%, oklch(0.62 0.23 25) 50%, oklch(0.52 0.22 22) 60%, transparent 60%),
+      linear-gradient(180deg, oklch(0.9 0.15 92), oklch(0.8 0.17 84));
+    box-shadow: inset 0 0 0 1px oklch(1 0 0 / .18); }
+  .gbox .l1 { transform: translateZ(4.4em); }
+  .gbox .l2 { transform: rotateY(90deg) translateZ(4.4em); --sh: .2; }
+  .gbox .l3 { transform: rotateY(180deg) translateZ(4.4em); --sh: .3; }
+  .gbox .l4 { transform: rotateY(-90deg) translateZ(4.4em); --sh: .2; }
+  .gbox .lt { left: -4.4em; top: -4.4em; width: 8.8em; height: 8.8em; transform: rotateX(90deg) translateZ(.9em);
+    background: linear-gradient(90deg, transparent 40%, oklch(0.56 0.22 23) 40% 60%, transparent 60%),
+      linear-gradient(0deg, transparent 40%, oklch(0.56 0.22 23) 40% 60%, transparent 60%),
+      linear-gradient(135deg, oklch(0.95 0.13 95), oklch(0.84 0.17 86));
+    box-shadow: inset 0 0 0 1px oklch(1 0 0 / .2); }
+  .gbox .lu { left: -4.4em; top: -4.4em; width: 8.8em; height: 8.8em; transform: rotateX(-90deg) translateZ(.9em); background: oklch(0.55 0.13 70); backface-visibility: hidden; }
+  .gbox .loop { left: -1.5em; top: -3.5em; width: 3em; height: 2.6em; box-sizing: border-box; border: .58em solid oklch(0.58 0.23 24);
+    border-radius: 50% 50% 46% 46%; transform-origin: 50% 100%; box-shadow: inset 0 -.2em .3em oklch(0.3 0.15 20 / .5), 0 0 0 1px oklch(0.45 0.2 22); }
+  .gbox .lp1 { transform: rotateY(20deg) translateX(1.15em) rotateZ(38deg); }
+  .gbox .lp2 { transform: rotateY(80deg) translateX(1.15em) rotateZ(26deg); }
+  .gbox .lp3 { transform: rotateY(140deg) translateX(1.15em) rotateZ(38deg); }
+  .gbox .lp4 { transform: rotateY(200deg) translateX(1.15em) rotateZ(26deg); }
+  .gbox .lp5 { transform: rotateY(260deg) translateX(1.15em) rotateZ(38deg); }
+  .gbox .lp6 { transform: rotateY(320deg) translateX(1.15em) rotateZ(26deg); }
+  .gbox .knot { left: -.7em; top: -2.1em; width: 1.4em; height: 1.4em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, oklch(0.68 0.22 26), oklch(0.46 0.2 21)); }
+  .gbox .k2 { transform: rotateY(90deg); }
+  .gbox .beam { left: -6em; bottom: 2.6em; width: 12em; height: 22em; transform-origin: 50% 100%; transform: scaleY(0); opacity: 0;
+    clip-path: polygon(22% 100%, 78% 100%, 100% 0, 0 0);
+    background: linear-gradient(0deg, oklch(0.99 0.08 100 / .95) 0%, oklch(0.9 0.15 90 / .5) 35%, transparent 92%); }
+  .gbox .conf { left: 50%; top: 42%; width: 0; height: 0; }
+  .gbox .conf b { left: -.3em; top: -.45em; width: .6em; height: .9em; border-radius: .12em; opacity: 0; }
+  .giftScene.shake .rig { animation: shakeBox .6s ease-in-out; }
+  .giftScene.opened .gbox { cursor: default; transition: transform .9s cubic-bezier(.5,0,.75,0) 1.5s, opacity .6s ease 1.8s; transform: translateY(8vh) scale(.55); opacity: 0; }
+  .giftScene.opened .flt, .giftScene.opened .cube, .giftScene.opened .shadow { animation-play-state: paused; }
+  .giftScene.opened .lid3 { animation: lidOff 1.5s cubic-bezier(.3,.6,.4,1) forwards; }
+  .giftScene.opened .beam { animation: beam 1.7s ease-out forwards; }
+  .giftScene.opened .halo { animation: flash 1.4s ease-out forwards; }
+  .giftScene.opened .conf b { animation: confetti 1.7s cubic-bezier(.15,.7,.3,1) var(--d, 0s) forwards; }
+  @keyframes sway { from { transform: rotateX(-24deg) rotateY(-52deg); } to { transform: rotateX(-20deg) rotateY(-16deg); } }
+  @keyframes halo { 0%,100% { transform: scale(.92); opacity: .75; } 50% { transform: scale(1.06); opacity: 1; } }
+  @keyframes twinkle { 0%,100% { transform: scale(.3) rotate(0); opacity: 0; } 50% { transform: scale(1) rotate(40deg); opacity: 1; } }
+  @keyframes lidOff { 0% { transform: translateY(-3.5em); } 18% { transform: translateY(-2.9em); } 100% { transform: translate3d(7em, -70vh, 4em) rotateZ(48deg) rotateX(-70deg) rotateY(60deg); } }
+  @keyframes beam { 0% { transform: scaleY(0); opacity: 0; } 22% { opacity: 1; } 45% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1.1); opacity: 0; } }
+  @keyframes flash { 0% { transform: scale(1); opacity: 1; } 35% { transform: scale(1.9); opacity: 1; } 100% { transform: scale(2.6); opacity: 0; } }
+  @keyframes confetti { 0% { transform: translate(0, 0) rotate(0) scale(.4); opacity: 1; } 55% { transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(1); opacity: 1; }
+    100% { transform: translate(calc(var(--dx) * 1.25), calc(var(--dy) + 34vh)) rotate(calc(var(--r) * 2.2)) scale(.9); opacity: 0; } }
   .tada { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; padding: 0 1.4em; pointer-events: none; }
   .tada > * { opacity: 0; margin: 0; }
   .tada .big { font: 800 3.2em/1 var(--print-face); color: var(--marigold); letter-spacing: -.02em; }
   .tada .q { font: 700 1.35em/1.25 var(--print-face); margin-top: .9em; text-wrap: balance; }
   .tada .a { font: 400 1.3em/1.35 var(--pen-face); margin-top: .6em; color: var(--marigold); text-wrap: balance; }
-  .giftScene.opened .gbox { transition: transform 1s cubic-bezier(.16,1,.3,1) .9s, opacity .8s ease .9s; transform: translateY(-34vh) scale(.5); opacity: 0; }
-  .giftScene.opened .tada .big { animation: tadaIn .8s cubic-bezier(.16,1,.3,1) .55s forwards; }
-  .giftScene.opened .tada .q { animation: popIn2 .7s cubic-bezier(.16,1,.3,1) 1.7s forwards; }
-  .giftScene.opened .tada .a { animation: popIn2 .7s cubic-bezier(.16,1,.3,1) 2.6s forwards; }
+  .giftScene.opened .tada .big { animation: tadaIn .9s cubic-bezier(.16,1,.3,1) 1.9s forwards; }
+  .giftScene.opened .tada .q { animation: popIn2 .7s cubic-bezier(.16,1,.3,1) 3s forwards; }
+  .giftScene.opened .tada .a { animation: popIn2 .7s cubic-bezier(.16,1,.3,1) 3.9s forwards; }
   .giftScene .back { position: absolute; left: 50%; bottom: max(1.6em, env(safe-area-inset-bottom)); translate: -50% 0; background: none; color: var(--sheet);
-    box-shadow: inset 0 0 0 1.5px currentColor; font-size: .85em; opacity: 0; pointer-events: none; transition: opacity .5s ease 3.6s; }
+    box-shadow: inset 0 0 0 1.5px currentColor; font-size: .85em; opacity: 0; pointer-events: none; transition: opacity .5s ease 5s; }
   .giftScene.opened .back { opacity: .85; pointer-events: auto; }
-  @keyframes floaty { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-.9em) rotate(2deg); } }
-  @keyframes shade { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.8); opacity: .6; } }
-  @keyframes shakeBox { 0%,100% { transform: rotate(0); } 20% { transform: rotate(-7deg); } 40% { transform: rotate(7deg); } 60% { transform: rotate(-5deg); } 80% { transform: rotate(5deg); } }
+  @keyframes floaty { 0%,100% { transform: translateY(.3em); } 50% { transform: translateY(-.8em); } }
+  @keyframes shade { 0%,100% { transform: scale(1.05); opacity: 1; } 50% { transform: scale(.8); opacity: .55; } }
+  @keyframes shakeBox { 0%,100% { transform: rotateZ(0) scale(1); } 15% { transform: rotateZ(-9deg) scale(1.04); } 35% { transform: rotateZ(9deg) scale(1.06); } 55% { transform: rotateZ(-7deg) scale(1.08); } 75% { transform: rotateZ(6deg) scale(1.1); } 90% { transform: rotateZ(-2deg) scale(.94); } }
   @keyframes lidFly { 0% { transform: none; opacity: 1; } 100% { transform: translate(3em, -46vh) rotate(38deg); opacity: 0; } }
   @keyframes glowUp { 0% { height: 0; opacity: 0; } 30% { height: 9em; opacity: 1; } 100% { height: 14em; opacity: 0; } }
   @keyframes tadaIn { from { opacity: 0; transform: scale(.4) rotate(-8deg); } to { opacity: 1; transform: none; } }
@@ -883,10 +931,22 @@ me = <span class="cl">Deekshu</span>()
 
       <div class="giftScene" id="giftScene" role="dialog" aria-modal="true" aria-label="One more thing" aria-hidden="true">
         <p class="lead">One more thing for you Deekshu</p>
-        <button class="gbox" id="gbox" aria-label="Open the gift">
-          <i class="shadow"></i><i class="glow"></i><i class="base"></i>
-          <i class="lidwrap"><i class="lid"></i><i class="bow"></i></i>
-        </button>
+        <div class="gbox" id="gbox" role="button" tabindex="0" aria-label="Open the gift">
+          <i class="halo"></i><i class="shadow"></i>
+          <i class="spark">✦</i><i class="spark">✦</i><i class="spark">✦</i><i class="spark">✦</i>
+          <span class="flt"><span class="rig">
+            <i class="beam"></i>
+            <span class="cube">
+              <i class="f f1"></i><i class="f f2"></i><i class="f f3"></i><i class="f f4"></i><i class="in"></i>
+              <span class="lid3">
+                <i class="l l1"></i><i class="l l2"></i><i class="l l3"></i><i class="l l4"></i><i class="lt"></i><i class="lu"></i>
+                <i class="loop lp1"></i><i class="loop lp2"></i><i class="loop lp3"></i><i class="loop lp4"></i><i class="loop lp5"></i><i class="loop lp6"></i>
+                <i class="knot"></i><i class="knot k2"></i>
+              </span>
+            </span>
+          </span></span>
+          <span class="conf" id="conf"></span>
+        </div>
         <p class="tap">Tap the gift to open it</p>
         <div class="tada" aria-live="polite">
           <p class="big">Tada!</p>
@@ -1253,17 +1313,28 @@ me = <span class="cl">Deekshu</span>()
     giftScene.classList.add('show'); giftScene.setAttribute('aria-hidden', 'false');
     snd('pop');
   };
-  $('gbox').onclick = function () {
+  (function () {
+    var cols = ['#ffc247', '#ff6b81', '#b9a2ff', '#fff3d1', '#ff4d5e', '#7fe0c3'], h = '';
+    for (var i = 0; i < 34; i++) {
+      var ang = (-90 + (Math.random() - .5) * 150) * Math.PI / 180, dist = 7 + Math.random() * 11;
+      h += '<b style="background:' + cols[i % cols.length] + ';--dx:' + (Math.cos(ang) * dist).toFixed(1) + 'em;--dy:' + (Math.sin(ang) * dist - 3).toFixed(1) +
+        'em;--r:' + Math.round((Math.random() - .5) * 900) + 'deg;--d:' + (.12 + Math.random() * .35).toFixed(2) + 's"></b>';
+    }
+    $('conf').innerHTML = h;
+  })();
+  function openGift() {
     if (giftScene.classList.contains('opened') || giftScene.classList.contains('shake')) return;
     giftScene.classList.add('shake'); snd('key');
     setTimeout(function () {
       giftScene.classList.remove('shake'); giftScene.classList.add('opened');
-      this.disabled = true;
+      $('gbox').removeAttribute('tabindex');
       snd('thump');
       if (navigator.vibrate) { try { navigator.vibrate(30); } catch (e) {} }
       setTimeout(function () { snd('chime'); salvo(7, 1800); }, 500);
-    }.bind(this), reduced ? 0 : 560);
-  };
+    }, reduced ? 0 : 620);
+  }
+  $('gbox').onclick = openGift;
+  $('gbox').onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openGift(); } };
   $('giftBack').onclick = function () { giftScene.classList.remove('show'); giftScene.setAttribute('aria-hidden', 'true'); };
 
   // only you: ?preview&open skips the envelope
