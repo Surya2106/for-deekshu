@@ -404,6 +404,25 @@
   @keyframes teaseOut { to { opacity: 0; transform: translateY(-.8em) scale(.8); } }
   @keyframes popIn { from { opacity: 0; transform: translateY(.6em) scale(.85); } }
 
+  /* her first certificate */
+  .certScene { position: fixed; inset: 0; z-index: 6; display: grid; place-items: center; align-content: center; gap: 1.2em; padding: 1.2em; text-align: center; overflow: hidden;
+    background: oklch(0.12 0.05 290 / .94); color: var(--sheet); opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s linear .4s; font-size: clamp(16px, 4.2vw, 20px); }
+  .certScene.show { opacity: 1; visibility: visible; transition: opacity .4s ease; }
+  .certScene::before { content: ""; position: absolute; inset: -20%; pointer-events: none; opacity: 0;
+    background: radial-gradient(circle at 50% 45%, oklch(0.98 0.1 95 / .95) 0%, oklch(0.85 0.16 80 / .55) 30%, transparent 65%); }
+  .certScene.show::before { animation: lightUp 1.6s ease-out .15s both; }
+  .certScene .ctitle { margin: 0; font: 800 1.5em/1.15 var(--print-face); color: var(--marigold); text-wrap: balance; opacity: 0; }
+  .certScene .sub { margin: 0; font: 400 1.15em/1.3 var(--pen-face); opacity: 0; }
+  .certScene img { display: block; width: min(92vw, 96vh); height: auto; border-radius: .3em; opacity: 0;
+    box-shadow: 0 0 0 1px oklch(1 0 0 / .2), 0 1.2em 3em oklch(0 0 0 / .55), 0 0 4em oklch(0.85 0.16 85 / .35); }
+  .certScene.show img { animation: certIn 1s cubic-bezier(.16,1,.3,1) .35s both; }
+  .certScene.show .ctitle { animation: popIn2 .7s cubic-bezier(.16,1,.3,1) 1s forwards; }
+  .certScene.show .sub { animation: popIn2 .7s cubic-bezier(.16,1,.3,1) 1.35s forwards; }
+  .certScene .back { position: static; translate: none; background: none; color: var(--sheet); box-shadow: inset 0 0 0 1.5px currentColor; font-size: .85em; opacity: .85; pointer-events: auto; transition: none; }
+  @keyframes lightUp { 0% { opacity: 0; transform: scale(.3); } 25% { opacity: 1; } 100% { opacity: 0; transform: scale(1.5); } }
+  @keyframes certIn { from { opacity: 0; transform: perspective(900px) rotateX(55deg) scale(.5) translateY(30%); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .certScene.show img, .certScene.show .ctitle, .certScene.show .sub { opacity: 1; } }
+
   /* one more thing: the gift box after she signs */
   .more { margin-top: 1.3em; }
   .more[hidden] { display: none; }
@@ -495,7 +514,7 @@
   .tada p { margin: 0; }
   .tada .top { position: absolute; left: 0; right: 0; top: 9%; padding: 0 1.2em; }
   .tada .big { font: 800 3em/1 var(--print-face); color: var(--marigold); letter-spacing: -.02em; opacity: 0; }
-  .tada .q { font: 700 1.15em/1.25 var(--print-face); margin-top: .6em; opacity: 0; }
+  .tada .q { font: 700 1.15em/1.25 var(--print-face); margin-top: .6em; opacity: 0; word-spacing: .28em; letter-spacing: .01em; }
   .track { position: absolute; left: 50%; top: 60%; translate: -50% 0; width: max-content; max-width: 88vw; display: grid; gap: .8em; text-align: left; }
   .track .step { display: flex; align-items: center; gap: .7em; font: 700 1.12em/1.25 var(--print-face); opacity: 0; transform: translateY(.6em);
     transition: opacity .5s ease, transform .6s cubic-bezier(.16,1,.3,1); }
@@ -511,10 +530,11 @@
   .giftScene.landed .s3 { opacity: 1; transform: none; transition-delay: 1.4s; }
   /* the paper plane trip: out of the box, away to the right, back round to Hyderabad */
   .trip { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-  .trip .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .trip .draw { stroke-dasharray: .16 2; stroke-dashoffset: .16; }
   .giftScene.flying .trip .draw { animation: routeDraw 3.6s cubic-bezier(.4,0,.3,1) forwards; }
-  .trip .trail { opacity: .9; transition: opacity 1s ease; }
-  .giftScene.landed .trip .trail { opacity: .3; }
+  .trip .trail { opacity: 0; }
+  .giftScene.flying .trip .trail { opacity: .9; }
+  .giftScene.landed .trip .trail { opacity: 0; transition: opacity .4s ease; }
   .trip .plane { opacity: 0; transition: opacity .25s ease; }
   .giftScene.flying .trip .plane { opacity: 1; }
   .giftScene.landed .trip .plane { opacity: 0; transition-duration: .45s; }
@@ -525,7 +545,7 @@
   .giftScene.landed .trip .ring { animation: ringPulse 2s ease-out .5s infinite; }
   .giftScene.landed .trip .r2 { animation-delay: 1.5s; }
   .giftScene.landed .trip .city { animation: popIn2 .6s cubic-bezier(.16,1,.3,1) .45s forwards; }
-  @keyframes routeDraw { to { stroke-dashoffset: 0; } }
+  @keyframes routeDraw { to { stroke-dashoffset: -.84; } }
   @keyframes pinDrop { from { opacity: 0; transform: translateY(-70px) scale(.4); } 60% { opacity: 1; } to { opacity: 1; transform: none; } }
   @keyframes ringPulse { 0% { opacity: .8; transform: scale(.3); } 100% { opacity: 0; transform: scale(2.6); } }
   .giftScene .back { position: absolute; left: 50%; bottom: max(1.6em, env(safe-area-inset-bottom)); translate: -50% 0; background: none; color: var(--sheet);
@@ -732,6 +752,7 @@ me = <span class="cl">Deekshu</span>()
             <p class="ln"><q class="slip">This is out of concept, you didn&rsquo;t teach me this</q></p>
             <p class="ln gap"><strong>It was very cute and it told me you were truly listening in every class</strong></p>
             </div>
+            <button class="tease" id="certGift"><span class="g" aria-hidden="true">🎁</span><span>Get your first certificate</span></button>
           </div>
           <div class="gfx" aria-hidden="true">
             <div class="quiz tilt">
@@ -959,6 +980,12 @@ me = <span class="cl">Deekshu</span>()
         </div>
       </section>
 
+      <div class="certScene" id="certScene" role="dialog" aria-modal="true" aria-label="Your first certificate" aria-hidden="true">
+        <p class="ctitle">Your first certificate Deekshu</p>
+        <img src="cert.png" alt="Certificate of Excellence presented to Deeksha Jagarlamudi for the Python Programming Examination, 40 out of 50, 80%, Grade A, 23 February 2026, signed by Surya Teja Pinninti" width="1521" height="1075" loading="lazy">
+        <p class="sub">The first of many</p>
+        <button class="pill back" id="certBack">Back to the story</button>
+      </div>
       <div class="giftScene" id="giftScene" role="dialog" aria-modal="true" aria-label="One more thing" aria-hidden="true">
         <p class="lead">One more thing for you Deekshu</p>
         <div class="gbox" id="gbox" role="button" tabindex="0" aria-label="Open the gift">
@@ -982,7 +1009,7 @@ me = <span class="cl">Deekshu</span>()
           <defs>
             <path id="route" d="M200,372 C250,330 360,300 440,230 C540,140 430,30 300,56 C170,82 70,170 96,250 C112,298 160,312 200,300"/>
             <mask id="routeMask" maskUnits="userSpaceOnUse" x="-200" y="-100" width="900" height="900">
-              <use href="#route" class="draw" pathLength="1" fill="none" stroke="#fff" stroke-width="8"/>
+              <path class="draw" pathLength="1" fill="none" stroke="#fff" stroke-width="8" d="M200,372 C250,330 360,300 440,230 C540,140 430,30 300,56 C170,82 70,170 96,250 C112,298 160,312 200,300"/>
             </mask>
           </defs>
           <use href="#route" class="trail" fill="none" stroke="#ffd98a" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 9" mask="url(#routeMask)"/>
@@ -1006,13 +1033,13 @@ me = <span class="cl">Deekshu</span>()
         </svg>
         <div class="tada" aria-live="polite">
           <div class="top">
-            <p class="big">Tada!</p>
+            <p class="big">Tada...!</p>
             <p class="q">Waiting for your gift?</p>
           </div>
           <div class="track">
             <p class="step s1"><i>✓</i><span>Order placed</span></p>
             <p class="step s2"><i>✓</i><span>Your gift has reached Hyderabad</span></p>
-            <p class="step s3"><i>…</i><span>You can collect it on Monday</span></p>
+            <p class="step s3"><i>…</i><span>You can collect it soon</span></p>
           </div>
         </div>
         <button class="pill back" id="giftBack">Back to the letter</button>
@@ -1386,6 +1413,19 @@ me = <span class="cl">Deekshu</span>()
       }, reduced ? 0 : 2600);
     }, reduced ? 0 : 1150);
   });
+
+  // her first certificate, with crackers
+  var certScene = $('certScene'), certTimer = 0;
+  $('certGift').onclick = function () {
+    certScene.classList.add('show'); certScene.setAttribute('aria-hidden', 'false');
+    snd('pop');
+    setTimeout(function () { snd('chime'); }, 400);
+    if (reduced) return;
+    salvo(10, 2600);
+    clearInterval(certTimer);
+    var n = 0; certTimer = setInterval(function () { if (++n > 3 || !certScene.classList.contains('show')) return clearInterval(certTimer); salvo(5, 1500); snd('thump'); }, 2800);
+  };
+  $('certBack').onclick = function () { clearInterval(certTimer); certScene.classList.remove('show'); certScene.setAttribute('aria-hidden', 'true'); };
 
   // one more thing: the gift box
   var giftScene = $('giftScene');

@@ -22,7 +22,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
-      - run: mkdir _site && cp index.html voice.mp3 _site/ && if [ -f music.mp3 ]; then cp music.mp3 _site/; fi
+      - run: mkdir _site && cp index.html voice.mp3 cert.png _site/ && if [ -f music.mp3 ]; then cp music.mp3 _site/; fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
