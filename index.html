@@ -176,17 +176,19 @@
   .card { position: relative; width: min(100%, 47em); max-height: 100%; overflow-y: auto; scrollbar-width: none; }
   .card::-webkit-scrollbar { display: none; }
   .kick { font-size: .82em; font-weight: 700; color: var(--hl); margin-bottom: .9em; }
-  .pg h2 { font-size: 2.9em; font-weight: 800; line-height: 1.02; letter-spacing: -.032em; text-wrap: balance; }
+  .pg h2 { font-size: 2.05em; font-weight: 700; line-height: 1.12; letter-spacing: 0; text-wrap: balance; }
   .body { margin-top: 1.25em; max-width: 36em; }
-  .body p { font-size: 1.12em; line-height: 1.5; text-wrap: pretty; }
-  .body p + p { margin-top: .7em; }
+  .body p { font-size: 1.08em; line-height: 1.42; letter-spacing: .005em; text-wrap: pretty; }
+  .body p + p { margin-top: .3em; }
+  .body p.gap { margin-top: 1em; }
   .body strong { font-weight: 700; color: var(--hl); }
+  .sig { letter-spacing: .02em; }
   .dear { font-family: var(--pen-face); color: var(--pen-c); font-size: 1.7em; line-height: 1; margin-bottom: .5em; }
 
   .facts { margin-top: 1.5em; display: grid; grid-template-columns: auto 1fr; gap: .55em 1.6em; align-items: baseline; }
   .facts dt { font-size: .82em; font-weight: 600; color: var(--soft); }
   .facts dd { margin: 0; font-size: 1.35em; font-weight: 700; line-height: 1.15; }
-  .facts dd.role { font-size: 2em; font-weight: 800; letter-spacing: -.025em; color: var(--hl); }
+  .facts dd.role { font-size: 1.7em; font-weight: 700; letter-spacing: 0; color: var(--hl); }
 
   .quotes { margin-top: 1.2em; display: flex; flex-direction: column; align-items: flex-start; gap: .5em; }
   .quotes q { quotes: none; font-size: 1.12em; line-height: 1.3; padding: .5em .9em; border-radius: 1.1em 1.1em 1.1em .25em;
@@ -233,7 +235,7 @@
     color: var(--ink); box-shadow: 0 1.4em 2.4em oklch(0.08 0.05 290 / .6); }
   body[data-v="a"] .card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: .55em; background: var(--marigold); border-radius: 1em 0 0 1em; }
   body[data-v="a"] .body strong { color: var(--ink); }
-  body[data-v="a"] .quotes q { font-family: var(--pen-face); font-size: 1.3em; color: var(--pen); background: oklch(0.94 0.075 92); border-radius: .2em; }
+  body[data-v="a"] .quotes q { font-family: var(--pen-face); font-size: 1.3em; letter-spacing: .02em; word-spacing: .08em; color: var(--pen); background: oklch(0.94 0.075 92); border-radius: .2em; }
   body[data-v="a"] .quotes q:nth-child(odd) { rotate: -1.2deg; }
   body[data-v="a"] .quotes q:nth-child(even) { rotate: 1deg; margin-left: 1em; }
   body[data-v="a"] .quotes q.me { background: oklch(0.27 0.115 288); color: oklch(0.97 0.01 290); font-family: var(--print-face); font-size: 1.05em; rotate: 0deg; border-radius: .5em; }
@@ -268,7 +270,7 @@
   @media (max-width: 760px) {
     .deck { font-size: clamp(14px, 4.1vw, 18px); }
     .pg { padding: 4.6em 1.1em 5.4em; }
-    .pg h2 { font-size: 2.05em; }
+    .pg h2 { font-size: 1.65em; }
     body[data-v="b"] .pg h2 { font-size: 2.2em; }
     body[data-v="c"] .pg h2 { font-size: 2.5em; }
     body[data-v="a"] .card { padding: 1.7em 1.5em 1.8em 1.9em; }
@@ -338,83 +340,121 @@
 
       <section class="pg" data-tone="marigold" aria-label="The offer"><div class="card">
         <p class="kick" data-r>Offer letter, no. 001 of 2027</p>
-        <h2 data-r>Dear Deekshu, this one has your name on it.</h2>
+        <h2 data-r>Dear Deekshu, this one has your name on it</h2>
         <dl class="facts" data-r>
           <dt>Offered to</dt><dd>Deeksha Jagarlamudi</dd>
           <dt>Position</dt><dd class="role">Python AI Engineer</dd>
           <dt>Starting</dt><dd>2027, your year</dd>
         </dl>
-        <div class="body" data-r><p>Before you sign, read the next few pages. They are the reasons this offer is yours.</p></div>
+        <div class="body" data-r>
+          <p>Before you sign, read the next few pages</p>
+          <p>They are the reasons this offer is yours</p>
+        </div>
       </div></section>
 
       <section class="pg" data-tone="violet" aria-label="The switch"><div class="card">
         <p class="kick" data-r>1. The switch</p>
-        <h2 data-r>Switching domains is not at all an easy thing.</h2>
+        <h2 data-r>Switching domains is not at all an easy thing</h2>
         <div class="body" data-r>
-          <p>You started in HR. Then you decided to become a Python AI Engineer, and that road has been far from smooth.</p>
-          <p>You faced a lot of hurdles, personal and professional. <strong>But you stood your ground and gave it your best.</strong></p>
+          <p>You started in HR</p>
+          <p>One day you decided to become a Python AI Engineer</p>
+          <p>That road has been far from smooth</p>
+          <p class="gap">Hurdles came, personal ones and professional ones</p>
+          <p>You did not step back</p>
+          <p><strong>You stood your ground and gave it your best</strong></p>
         </div>
       </div></section>
 
       <section class="pg" data-tone="lilac" aria-label="The routine"><div class="card">
         <p class="kick" data-r>2. The routine</p>
-        <h2 data-r>Office five days a week. Then class at 7 or 8 PM. Every day.</h2>
+        <h2 data-r>Office five days a week, then class at 7 or 8 PM</h2>
         <div class="body" data-r>
-          <p>For more than a year, your day did not end when the office did. You came home and opened the laptop again, with me.</p>
-          <p>That is no small feat, Deekshu. <strong>And you gave it your all every single time.</strong></p>
+          <p>Most people are done for the day when office ends</p>
+          <p>Your day had a second shift</p>
+          <p>Laptop open again, every single day</p>
+          <p>For more than a year</p>
+          <p class="gap">That is no small feat, Deekshu</p>
+          <p><strong>And you gave it your all every single time</strong></p>
         </div>
       </div></section>
 
       <section class="pg" data-tone="rose" aria-label="The excuses"><div class="card">
         <p class="kick" data-r>3. The excuses</p>
-        <h2 data-r>Your excuses were very cute.</h2>
+        <h2 data-r>Your excuses were very cute</h2>
         <div class="quotes" data-r>
-          <q>Suuuu, not interested, let&rsquo;s start after dinner.</q>
-          <q>Suuuu please, it&rsquo;s Friday night.</q>
-          <q>Suuuu please, I have a headache.</q>
+          <q>Suuuu, not interested, let&rsquo;s start after dinner</q>
+          <q>Suuuu please, it&rsquo;s Friday night</q>
+          <q>Suuuu please, I have a headache</q>
         </div>
-        <div class="body" data-r><p>Every one of them is totally understandable, because what you are doing is genuinely hard.</p></div>
+        <div class="body" data-r>
+          <p>I still smile when I think of them</p>
+          <p>Every one of them is totally understandable</p>
+          <p>Because what you are doing is genuinely hard</p>
+        </div>
       </div></section>
 
-      <section class="pg" data-tone="violet" aria-label="The teacher"><div class="card">
+      <section class="pg" data-tone="violet" aria-label="The strict teacher"><div class="card">
         <p class="kick" data-r>4. The strict teacher</p>
-        <h2 data-r>And I was always pushing you from behind.</h2>
+        <h2 data-r>And I was always pushing you from behind</h2>
         <div class="body" data-r>
-          <p>Some days I said very strictly that you need to attend the class. Some days I saw your cute, sad face in the middle of it and said, in a harsh tone:</p>
+          <p>Some days I said it very strictly, you need to attend the class</p>
+          <p>Some days, in the middle of class, I saw your cute sad face</p>
+          <p>And I said, in a harsh tone</p>
         </div>
-        <div class="quotes" data-r><q class="me">If you&rsquo;re not interested, then let&rsquo;s end the class here.</q></div>
+        <div class="quotes" data-r><q class="me">If you&rsquo;re not interested, then let&rsquo;s end the class here</q></div>
         <div class="body" data-r>
-          <p>Some days I really ended it. Some days I understood. I am sorry for the harsh days. I was strict only because I believe in you.</p>
-          <p>I practically tortured you to attend. <strong>You always took it positively, and came with your full heart.</strong></p>
+          <p>Some days I really ended it there</p>
+          <p>Some days I understood you, and we went easy</p>
+        </div>
+      </div></section>
+
+      <section class="pg" data-tone="lilac" aria-label="Sorry, and thank you"><div class="card">
+        <p class="kick" data-r>5. Sorry, and thank you</p>
+        <h2 data-r>I am sorry for the harsh days</h2>
+        <div class="body" data-r>
+          <p>I was strict only because I believe in you</p>
+          <p>I practically tortured you to attend those classes</p>
+          <p class="gap">And you never held it against me</p>
+          <p><strong>You always took it positively and came with your full heart</strong></p>
+          <p class="gap">I appreciate your dedication from the bottom of my heart</p>
         </div>
       </div></section>
 
       <section class="pg" data-tone="marigold" aria-label="The joining bonus"><div class="card">
-        <p class="kick" data-r>5. The joining bonus</p>
-        <h2 data-r>One big, big chicken party.</h2>
+        <p class="kick" data-r>6. The joining bonus</p>
+        <h2 data-r>One big, big chicken party</h2>
         <div class="body" data-r>
-          <p>You prayed not to eat chicken until you get your job. I have not forgotten that for a single day.</p>
-          <p><strong>The day your offer letter lands, we do a big, big chicken party.</strong> That is a promise, in writing.</p>
+          <p>You prayed that you would not eat chicken until you get your job</p>
+          <p>I have not forgotten it for a single day</p>
+          <p class="gap"><strong>The day your offer letter lands, we do a big, big chicken party</strong></p>
+          <p>That is my promise, in writing</p>
         </div>
       </div></section>
 
       <section class="pg" data-tone="lilac" aria-label="From my heart"><div class="card">
-        <p class="kick" data-r>6. Straight from my heart</p>
-        <h2 data-r>You worked very hard for this.</h2>
+        <p class="kick" data-r>7. Straight from my heart</p>
+        <h2 data-r>You worked very hard for this</h2>
         <div class="body" data-r>
-          <p>Now it is time for you to begin your new journey. Manifestation is greater than anything else, so here is your offer letter before the real one arrives.</p>
-          <p>I really hope you do the best in your life and give your 100%, so that you will be proud of yourself and make your family proud.</p>
-          <p>I appreciate your dedication from the bottom of my heart. <strong>I want the absolute best for you, and I always want you to hold your head high.</strong></p>
+          <p>Now it is time for you to begin your new journey</p>
+          <p>Manifestation is greater than anything else</p>
+          <p>So here is your offer letter, before the real one arrives</p>
+          <p class="gap">I really hope you do the best in your life and give your 100%</p>
+          <p>So that you will be proud of yourself</p>
+          <p>And make your family proud</p>
+          <p class="gap"><strong>I want the absolute best for you, and I always want you to hold your head high</strong></p>
         </div>
         <button class="pill voice" id="voiceBtn" hidden data-r>Hear it in my voice</button>
-        <p class="voice-todo" id="voiceTodo" hidden>Voice message slot: add voice.mp3 to the repo and a play button appears here.</p>
+        <p class="voice-todo" id="voiceTodo" hidden>Voice message slot, add voice.mp3 to the repo and a play button appears here</p>
         <audio id="voice" preload="none"></audio>
       </div></section>
 
       <section class="pg" data-tone="violet" aria-label="Sign here"><div class="card" id="signCard">
-        <p class="kick" data-r>7. Sign here</p>
-        <h2 data-r>Happy New Year, Deekshu. Python AI Engineer, 2027.</h2>
-        <div class="body" data-r><p>These words are straight from my heart. If you accept, sign below.</p></div>
+        <p class="kick" data-r>8. Sign here</p>
+        <h2 data-r>Happy New Year, Deekshu</h2>
+        <div class="body" data-r>
+          <p>These words are straight from my heart</p>
+          <p>If you accept, sign below</p>
+        </div>
         <div class="signs" data-r>
           <span class="who"><small>Offered by</small><span class="line"><span class="sig">Your Suuuu</span></span></span>
           <span class="who"><small>Accepted by</small><span class="line"><span class="sig hers" aria-hidden="true">Deekshu</span></span></span>
@@ -507,12 +547,12 @@
   var unlocked = false, opened = false, stage = 0, hintTimer, lastText = '', lastSec = -1, idleTimer;
 
   var nudges = [
-    'Not yet, Deekshu.',
-    'Patience. Midnight.',
-    'Nice try.',
-    'It isn\u2019t yours until 12:00.',
-    'Still no. I love that you keep trying.',
-    '2027 hasn\u2019t reported for duty yet.'
+    'Not yet, Deekshu',
+    'Patience, midnight',
+    'Nice try',
+    'It isn\u2019t yours until 12:00',
+    'Still no, I love that you keep trying',
+    '2027 hasn\u2019t reported for duty yet'
   ];
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -536,8 +576,8 @@
     clock.removeAttribute('role'); clock.removeAttribute('aria-label');
     clearTimeout(hintTimer);
     hint.classList.remove('nudge');
-    hint.textContent = 'Break the seal.';
-    rule.textContent = 'It\u2019s midnight. Open me';
+    hint.textContent = 'Break the seal';
+    rule.textContent = 'It\u2019s midnight, open me';
     env.classList.add('ready');
     if (celebrate) {
       if (canAnimate) clock.animate([{ transform: 'scale(.6)', opacity: 0, filter: 'blur(8px)' }, { transform: 'none', opacity: 1, filter: 'blur(0)' }], { duration: 900, easing: EXPO });
@@ -595,7 +635,7 @@
     rule.textContent = '';
     if (!canAnimate) {
       seal.style.display = 'none'; flap.classList.add('open'); env.classList.add('half');
-      say('2027 is replying.'); hint.textContent = 'Tap the letter.'; stage = 2;
+      say('2027 is replying'); hint.textContent = 'Tap the letter'; stage = 2;
       return;
     }
     if (navigator.vibrate) { try { navigator.vibrate(30); } catch (e) {} }
@@ -606,10 +646,10 @@
     flap.animate([{ transform: 'perspective(900px) rotateX(0deg)' }, { transform: 'perspective(900px) rotateX(180deg)' }],
       { duration: 1100, delay: 620, easing: 'cubic-bezier(.65,0,.35,1)' });
     setTimeout(function () { flap.classList.add('open'); }, 620 + 550);   // past 90 degrees: show the inside face, tuck behind the letter
-    say('2026 saw how hard you worked.');
-    setTimeout(function () { say('2027 is replying.'); }, 2300);
+    say('2026 saw how hard you worked');
+    setTimeout(function () { say('2027 is replying'); }, 2300);
     setTimeout(function () { env.classList.add('half'); }, 3300);
-    setTimeout(function () { env.classList.add('beckon'); hint.textContent = 'Tap the letter.'; stage = 2; }, 4400);
+    setTimeout(function () { env.classList.add('beckon'); hint.textContent = 'Tap the letter'; stage = 2; }, 4400);
   }
 
   function showSheet() {
@@ -623,7 +663,7 @@
     clearInterval(idleTimer);
     env.classList.remove('ready', 'beckon');
     if (tries > 0) {
-      var note = 'p.s. you tried to open this ' + tries + (tries === 1 ? ' time' : ' times') + ' before midnight.';
+      var note = 'p.s. you tried to open this ' + tries + (tries === 1 ? ' time' : ' times') + ' before midnight';
       $('ps').textContent = note;
     }
     if (!canAnimate) { showSheet(); return; }
@@ -656,7 +696,7 @@
     var card = $('signCard'), btn = this;
     if (card.classList.contains('accepted')) return;
     card.classList.add('accepted');
-    btn.textContent = 'Accepted. Welcome to 2027.';
+    btn.textContent = 'Accepted, welcome to 2027';
     btn.disabled = true;
     setTimeout(function () {
       if (navigator.vibrate) { try { navigator.vibrate(35); } catch (e) {} }
@@ -666,21 +706,6 @@
 
   // only you see this: look switcher on ?preview links (add &open to skip straight to the letter)
   if (preview) {
-    var bar = document.createElement('div');
-    bar.className = 'picker';
-    Object.keys(VERSIONS).forEach(function (key, n) {
-      var b = document.createElement('button');
-      b.textContent = (n + 1) + ' ' + VERSIONS[key];
-      b.setAttribute('aria-pressed', key === version);
-      b.onclick = function () {
-        version = key; document.body.dataset.v = key;
-        bar.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-        params.set('v', key); history.replaceState(null, '', '?' + params.toString().replace(/=(&|$)/g, '$1'));
-        rise(pages[page], 0);
-      };
-      bar.appendChild(b);
-    });
-    document.body.appendChild(bar);
     if (params.has('open')) { opened = true; unlocked = true; clearInterval(idleTimer); showSheet(); rise(pages[0], 100); }
   }
 
