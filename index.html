@@ -869,6 +869,7 @@ me = <span class="cl">Deekshu</span>()
             <button class="pill voice" id="voiceBtn" hidden>Hear it in my voice</button>
             <p class="voice-todo" id="voiceTodo" hidden>Voice message slot, add voice.mp3 to the repo and a play button appears here</p>
             <audio id="voice" preload="none"></audio>
+            <audio id="bgm" src="music.mp3" loop preload="none"></audio>
           </div>
           <div class="gfx" aria-hidden="true">
             <div class="win tilt">
@@ -982,7 +983,24 @@ me = <span class="cl">Deekshu</span>()
 
   /* soft generated sounds, no audio files */
   var AC = null, soundOn = true, lastKey = 0;
-  function wake() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (AC && AC.state === 'suspended') AC.resume(); }
+  // background score: music.mp3 next to index.html, starts on her first tap, steps aside for the voice note
+  var bgmOK = true, bgmFade = 0;
+  function bgmWanted() { var v = $('voice'); return bgmOK && soundOn && !document.hidden && (!v || v.paused); }
+  function bgmPlay() {
+    var b = $('bgm'); if (!b || !bgmWanted()) return;
+    clearInterval(bgmFade); try { b.volume = 1; } catch (e) {}
+    if (b.paused) { var pr = b.play(); if (pr && pr.catch) pr.catch(function () { if (b.error || b.networkState === 3) bgmOK = false; }); }
+  }
+  function bgmStop() {
+    var b = $('bgm'); if (!b || b.paused) return;
+    clearInterval(bgmFade);
+    var n = 0; bgmFade = setInterval(function () {            // volume is read-only on iPhone, so the pause at the end is what counts there
+      n++; try { b.volume = Math.max(0, 1 - n / 8); } catch (e) {}
+      if (n >= 8) { clearInterval(bgmFade); b.pause(); }
+    }, 60);
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) { var b = $('bgm'); if (b) b.pause(); } else bgmPlay(); });
+  function wake() { bgmPlay(); if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (AC && AC.state === 'suspended') AC.resume(); }
   addEventListener('pointerdown', wake);
   addEventListener('keydown', wake);
   function tone(f, dur, type, vol, at, to) {
@@ -1001,7 +1019,7 @@ me = <span class="cl">Deekshu</span>()
     else if (name === 'ring') { tone(660, 0.16, 'sine', 0.07); tone(880, 0.16, 'sine', 0.07, 0.2); tone(660, 0.16, 'sine', 0.07, 0.5); tone(880, 0.16, 'sine', 0.07, 0.7); }
     else if (name === 'crack') tone(900, 0.09, 'square', 0.05, 0, 180);
   }
-  $('soundBtn').onclick = function () { soundOn = !soundOn; this.textContent = soundOn ? 'Sound on' : 'Sound off'; this.setAttribute('aria-pressed', soundOn); };
+  $('soundBtn').onclick = function () { soundOn = !soundOn; this.textContent = soundOn ? 'Sound on' : 'Sound off'; this.setAttribute('aria-pressed', soundOn); if (soundOn) bgmPlay(); else bgmStop(); };
 
   /* typed code: wrap every character so scrolling can type it */
   document.querySelectorAll('.typed').forEach(function (pre) {
@@ -1125,6 +1143,7 @@ me = <span class="cl">Deekshu</span>()
   $('voiceGift').onclick = function () {
     var g = this;
     snd('pop');
+    var bg = $('bgm'); if (bg) bg.pause();
     var pr = voice.play(); if (pr && pr.catch) pr.catch(function () {});   // start inside the tap so phones allow it
     g.classList.add('gone');
     setTimeout(function () {
@@ -1132,8 +1151,8 @@ me = <span class="cl">Deekshu</span>()
     }, reduced ? 0 : 380);
   };
   voiceBtn.onclick = function () { if (voice.paused) voice.play(); else voice.pause(); };
-  voice.onplay = function () { voiceBtn.classList.add('playing'); voiceBtn.textContent = 'Pause'; };
-  voice.onpause = voice.onended = function () { voiceBtn.classList.remove('playing'); voiceBtn.textContent = 'Hear it in my voice'; };
+  voice.onplay = function () { bgmStop(); voiceBtn.classList.add('playing'); voiceBtn.textContent = 'Pause'; };
+  voice.onpause = voice.onended = function () { setTimeout(bgmPlay, 600); voiceBtn.classList.remove('playing'); voiceBtn.textContent = 'Hear it in my voice'; };
 
   var tries = 0;
   try { tries = parseInt(localStorage.getItem('earlyTries') || '0', 10) || 0; } catch (e) {}
