@@ -160,170 +160,121 @@
   .hint { margin-top: 14px; font-style: italic; font-size: 1.05rem; min-height: 1.5em; color: var(--dusk-text); }
   .hint.nudge { font-family: var(--pen-face); font-style: normal; font-size: 1.3rem; color: var(--marigold); }
 
-  /* ---------- scene 2: the offer letter, three versions ---------- */
-  .letter-scene { padding: 16px; }
-  .fit { position: relative; flex: none; }
-  .canvas { position: absolute; left: 0; top: 0; width: 1120px; height: 640px; transform-origin: 0 0; }
-  .sheet { display: none; position: absolute; inset: 0; font-family: var(--print-face); color: var(--print); }
-  body[data-v="a"] .va, body[data-v="b"] .vb, body[data-v="c"] .vc { display: grid; }
+  /* ---------- scene 2: the offer letter as story pages, three looks ---------- */
+  .letter-scene { position: relative; padding: 0; height: 100dvh; min-height: 0; overflow: hidden; display: block; }
+  .deck { position: absolute; inset: 0; font-family: var(--print-face);
+    font-size: clamp(14.5px, min(1.75vw, 2.5vh), 26px);
+    --ink: oklch(0.97 0.012 290); --soft: oklch(0.84 0.05 290); --hl: var(--marigold); --pen-c: oklch(0.9 0.07 290);
+    --btn-bg: var(--marigold); --btn-fg: var(--print); --chrome: oklch(0.97 0.012 290);
+    color: var(--ink); transition: background-color .5s ease; }
+  .bars { position: absolute; z-index: 2; top: 14px; left: 16px; right: 16px; display: flex; gap: 5px; color: var(--chrome); }
+  .bars i { flex: 1; height: 3px; border-radius: 2px; background: currentColor; opacity: .25; transition: opacity .3s ease; }
+  .bars i.on { opacity: 1; }
+  .pg { position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+    padding: 2.6em 1.3em 5.2em; }
+  .pg.on { display: flex; }
+  .card { position: relative; width: min(100%, 47em); max-height: 100%; overflow-y: auto; scrollbar-width: none; }
+  .card::-webkit-scrollbar { display: none; }
+  .kick { font-size: .82em; font-weight: 700; color: var(--hl); margin-bottom: .9em; }
+  .pg h2 { font-size: 2.9em; font-weight: 800; line-height: 1.02; letter-spacing: -.032em; text-wrap: balance; }
+  .body { margin-top: 1.25em; max-width: 36em; }
+  .body p { font-size: 1.12em; line-height: 1.5; text-wrap: pretty; }
+  .body p + p { margin-top: .7em; }
+  .body strong { font-weight: 700; color: var(--hl); }
+  .dear { font-family: var(--pen-face); color: var(--pen-c); font-size: 1.7em; line-height: 1; margin-bottom: .5em; }
 
-  .k { font-size: 12.5px; font-weight: 700; letter-spacing: .01em; }
-  .hand { font-family: var(--pen-face); color: var(--pen); }
-  .dear { font-family: var(--pen-face); color: var(--pen); font-size: 30px; line-height: 1; }
-  .note { font-size: 15.5px; line-height: 1.55; text-wrap: pretty; }
-  .note strong { font-weight: 700; }
+  .facts { margin-top: 1.5em; display: grid; grid-template-columns: auto 1fr; gap: .55em 1.6em; align-items: baseline; }
+  .facts dt { font-size: .82em; font-weight: 600; color: var(--soft); }
+  .facts dd { margin: 0; font-size: 1.35em; font-weight: 700; line-height: 1.15; }
+  .facts dd.role { font-size: 2em; font-weight: 800; letter-spacing: -.025em; color: var(--hl); }
 
-  .signs { display: flex; align-items: flex-end; gap: 18px; }
-  .who { flex: 1; min-width: 0; }
-  .who small { display: block; font-size: 12.5px; font-weight: 600; opacity: .7; }
-  .who .line { display: block; position: relative; height: 46px; border-bottom: 1.5px dotted currentColor; }
-  .sig { position: absolute; left: 4px; bottom: 1px; font-family: var(--pen-face); font-weight: 500; color: var(--pen);
-    font-size: 31px; line-height: 1; rotate: -3deg; transform-origin: 0 100%; white-space: nowrap; padding: 0 12px 6px 0; }
-  .sig.hers { clip-path: inset(-20% 100% -20% 0); }
-  .accepted .sig.hers { clip-path: inset(-20% 0 -20% 0); transition: clip-path 1s cubic-bezier(.65, 0, .35, 1) .1s; }
-  .accept {
-    flex: none; padding: 14px 22px; font: 700 15.5px/1 var(--print-face);
-    color: var(--print); background: var(--marigold); border: 0; border-radius: 999px; cursor: pointer;
-    transition: background .2s ease, transform .12s ease; touch-action: manipulation;
-  }
-  .accept:hover { background: oklch(0.86 0.16 88); }
-  .accept:active { transform: scale(.97); }
-  .accept:focus-visible { outline: 2px solid var(--stamp); outline-offset: 3px; }
-  .accepted .accept { background: none; color: inherit; font-weight: 500; cursor: default; padding-inline: 0; }
-  .stamp { position: absolute; width: 118px; aspect-ratio: 1; color: var(--stamp); pointer-events: none;
+  .quotes { margin-top: 1.2em; display: flex; flex-direction: column; align-items: flex-start; gap: .5em; }
+  .quotes q { quotes: none; font-size: 1.12em; line-height: 1.3; padding: .5em .9em; border-radius: 1.1em 1.1em 1.1em .25em;
+    background: oklch(0.38 0.11 290); }
+  .quotes q.me { align-self: flex-end; max-width: 26em; border-radius: 1.1em 1.1em .25em 1.1em;
+    background: var(--marigold); color: var(--print); font-weight: 600; }
+  .quotes + .body { margin-top: 1em; }
+
+  .signs { margin-top: 1.8em; display: flex; align-items: flex-end; gap: 1.2em; flex-wrap: wrap; }
+  .who { flex: 1 1 9em; min-width: 0; }
+  .who small { display: block; font-size: .8em; font-weight: 600; color: var(--soft); }
+  .who .line { display: block; position: relative; height: 2.9em; border-bottom: 1.5px dotted currentColor; }
+  .sig { position: absolute; left: .15em; bottom: .05em; font-family: var(--pen-face); font-weight: 500; color: var(--pen-c);
+    font-size: 1.9em; line-height: 1; white-space: nowrap; rotate: -3deg; transform-origin: 0 100%; padding-right: .4em; }
+  .sig.hers { clip-path: inset(-30% 100% -30% 0); }
+  .accepted .sig.hers { clip-path: inset(-30% 0 -30% 0); transition: clip-path 1s cubic-bezier(.65, 0, .35, 1) .1s; }
+  .pill { font: 700 1em/1 var(--print-face); padding: .95em 1.5em; border: 0; border-radius: 999px; cursor: pointer;
+    background: var(--btn-bg); color: var(--btn-fg); touch-action: manipulation; transition: transform .12s ease, filter .2s ease; }
+  .pill:hover { filter: brightness(1.07); }
+  .pill:active { transform: scale(.97); }
+  .pill:focus-visible { outline: 2px solid var(--chrome); outline-offset: 3px; }
+  .accepted .accept { background: none; color: inherit; cursor: default; padding-inline: 0; filter: none; }
+  .stamp { position: absolute; right: .5em; top: 0; width: 7.4em; aspect-ratio: 1; color: oklch(0.74 0.19 22); pointer-events: none;
     opacity: 0; transform: rotate(-13deg) scale(1.7); }
-  .accepted .stamp { opacity: .92; transform: rotate(-13deg) scale(1);
+  .accepted .stamp { opacity: .95; transform: rotate(-13deg) scale(1);
     transition: transform .22s cubic-bezier(.5, 0, .9, .4) .95s, opacity .12s linear .95s; }
   .stamp svg { width: 100%; height: 100%; display: block; overflow: visible; }
-  .ps { font-family: var(--pen-face); font-size: 15px; color: var(--stamp); }
+  .ps { margin-top: 1em; font-family: var(--pen-face); font-size: 1.05em; color: var(--hl); }
   .ps:empty { display: none; }
+  .voice { margin-top: 1.3em; display: inline-flex; align-items: center; gap: .6em; background: none; color: var(--ink);
+    box-shadow: inset 0 0 0 1.5px currentColor; }
+  .voice::before { content: ""; width: 0; height: 0; border-left: .7em solid currentColor; border-block: .45em solid transparent; }
+  .voice.playing::before { width: .7em; height: .9em; border: 0; border-inline: .25em solid currentColor; box-sizing: border-box; }
+  .voice[hidden] { display: none; }
+  .voice-todo { margin-top: 1.2em; font-size: .85em; color: var(--soft); border: 1.5px dashed currentColor; border-radius: .6em; padding: .6em .9em; display: inline-block; }
 
-  /* --- version A: the official one --- */
-  .va { grid-template-columns: 392px 1fr; background: var(--sheet); border-radius: 18px; overflow: hidden; }
-  .va .side { background: oklch(0.27 0.115 288); color: oklch(0.97 0.01 290); padding: 38px 36px 34px;
-    display: flex; flex-direction: column; }
-  .va .side .no { font-size: 13px; font-weight: 600; color: var(--marigold); }
-  .va h1 { margin-top: 10px; font-size: 76px; font-weight: 800; line-height: .9; letter-spacing: -.035em; color: var(--marigold); }
-  .va .facts { margin-top: auto; display: grid; gap: 16px; }
-  .va .facts small { display: block; font-size: 12.5px; font-weight: 600; color: oklch(0.78 0.07 290); }
-  .va .facts b { display: block; font-size: 23px; font-weight: 600; line-height: 1.15; }
-  .va .facts b.role { font-size: 37px; font-weight: 800; letter-spacing: -.02em; line-height: 1; color: var(--marigold); }
-  .va .facts i { display: block; margin-top: 5px; font-style: normal; font-size: 13.5px; color: oklch(0.86 0.05 290); }
-  .va .main { position: relative; padding: 32px 40px 28px 38px; display: flex; flex-direction: column; gap: 16px; }
-  .va .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
-  .va .k { color: oklch(0.5 0.16 60); margin-bottom: 8px; }
-  .va ul { list-style: none; padding: 0; display: grid; gap: 9px; font-size: 15px; line-height: 1.4; }
-  .va li b { font-weight: 700; }
-  .slips { display: grid; gap: 7px; justify-items: start; }
-  .slips q { quotes: none; font-family: var(--pen-face); font-size: 18.5px; line-height: 1.2; color: var(--pen);
-    background: oklch(0.94 0.075 92); padding: 5px 11px 6px; border-radius: 3px; }
-  .slips q:nth-child(1) { rotate: -1.4deg; }
-  .slips q:nth-child(2) { rotate: 1.1deg; margin-left: 14px; }
-  .slips q:nth-child(3) { rotate: -.7deg; }
-  .slips + p { margin-top: 9px; font-size: 13.5px; font-weight: 600; }
-  .va .note { font-size: 17px; }
-  .va .signs { margin-top: auto; }
-  .va .stamp { right: 150px; bottom: 60px; mix-blend-mode: multiply; }
-  .va .ps { position: absolute; left: 38px; bottom: 6px; }
+  .nav { position: absolute; z-index: 2; left: 0; right: 0; bottom: calc(1.1em + env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: .7em; }
+  .nav .back { background: none; color: var(--chrome); box-shadow: inset 0 0 0 1.5px currentColor; }
+  .nav [hidden] { display: none; }
 
-  /* --- version B: the journey --- */
-  .vb { grid-template-rows: auto auto auto 1fr; gap: 0; padding: 34px 46px 30px; border-radius: 18px;
-    background: linear-gradient(160deg, oklch(0.3 0.12 290), oklch(0.21 0.085 288));
-    box-shadow: inset 0 0 0 1px oklch(0.6 0.12 290 / .35); color: oklch(0.96 0.015 290); }
-  .vb .top { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 600; color: var(--marigold); }
-  .vb h1 { margin-top: 12px; font-size: 62px; font-weight: 800; letter-spacing: -.035em; line-height: 1; }
-  .vb h1 em { font-style: normal; color: var(--marigold); }
-  .vb .path { position: relative; margin: 30px 0 26px; display: grid; grid-template-columns: repeat(4, 1fr); }
-  .vb .path::before { content: ""; position: absolute; left: 9px; right: 24%; top: 8px; height: 3px; border-radius: 2px;
-    background: linear-gradient(90deg, oklch(0.62 0.13 290), var(--marigold)); transform-origin: 0 50%; }
-  .vb .stop { position: relative; padding-top: 30px; }
-  .vb .stop::before { content: ""; position: absolute; left: 0; top: 0; width: 19px; height: 19px; border-radius: 50%;
-    background: oklch(0.24 0.09 288); border: 3px solid oklch(0.7 0.12 290); box-sizing: border-box; }
-  .vb .stop:last-child::before { background: var(--marigold); border-color: var(--marigold); box-shadow: 0 0 0 6px oklch(0.82 0.16 84 / .25); }
-  .vb .stop b { display: block; font-size: 19px; font-weight: 700; line-height: 1.15; }
-  .vb .stop:last-child b { color: var(--marigold); }
-  .vb .stop span { display: block; margin-top: 3px; font-size: 13.5px; color: oklch(0.84 0.05 290); }
-  .vb .low { display: grid; grid-template-columns: 400px 1fr; gap: 44px; min-height: 0; }
-  .chat { display: flex; flex-direction: column; gap: 7px; align-items: flex-start; }
-  .chat small { font-size: 12.5px; font-weight: 600; color: oklch(0.8 0.07 290); }
-  .chat q { quotes: none; font-size: 15px; line-height: 1.3; padding: 8px 14px; border-radius: 16px 16px 16px 4px;
-    background: oklch(0.38 0.11 290); }
-  .chat q.me { align-self: flex-end; border-radius: 16px 16px 4px 16px; background: var(--marigold); color: var(--print); font-weight: 600; }
-  .chat p { align-self: flex-end; font-size: 13px; font-weight: 600; color: oklch(0.84 0.05 290); }
-  .vb .right { position: relative; display: flex; flex-direction: column; gap: 10px; }
-  .vb .dear, .vb .sig { color: oklch(0.9 0.07 290); }
-  .vb .note { color: oklch(0.93 0.02 290); }
-  .vb .signs { margin-top: auto; }
-  .vb .stamp { right: 140px; bottom: 44px; color: oklch(0.72 0.19 22); }
-  .vb .ps { color: var(--marigold); }
+  /* look A: paper. Every page is a sheet of the letter */
+  body[data-v="a"] .card { background: var(--sheet); border-radius: 1em; padding: 2.5em 3em 2.6em;
+    --ink: var(--print); --soft: var(--print-soft); --hl: oklch(0.5 0.17 58); --pen-c: var(--pen);
+    color: var(--ink); box-shadow: 0 1.4em 2.4em oklch(0.08 0.05 290 / .6); }
+  body[data-v="a"] .card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: .55em; background: var(--marigold); border-radius: 1em 0 0 1em; }
+  body[data-v="a"] .body strong { color: var(--ink); }
+  body[data-v="a"] .quotes q { font-family: var(--pen-face); font-size: 1.3em; color: var(--pen); background: oklch(0.94 0.075 92); border-radius: .2em; }
+  body[data-v="a"] .quotes q:nth-child(odd) { rotate: -1.2deg; }
+  body[data-v="a"] .quotes q:nth-child(even) { rotate: 1deg; margin-left: 1em; }
+  body[data-v="a"] .quotes q.me { background: oklch(0.27 0.115 288); color: oklch(0.97 0.01 290); font-family: var(--print-face); font-size: 1.05em; rotate: 0deg; border-radius: .5em; }
+  body[data-v="a"] .stamp { color: var(--stamp); mix-blend-mode: multiply; }
+  body[data-v="a"] .voice { color: var(--print); }
 
-  /* --- version C: the tiles --- */
-  .vc { grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(6, 1fr); gap: 14px; }
-  .vc .t { border-radius: 20px; padding: 22px 24px; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
-  .vc .t1 { grid-area: 1 / 1 / 4 / 6; background: var(--marigold); }
-  .vc .t1 h1 { font-size: 15px; font-weight: 700; }
-  .vc .t1 b { margin-top: auto; font-size: 62px; font-weight: 800; letter-spacing: -.04em; line-height: .92; }
-  .vc .t1 span { margin-top: 12px; font-size: 16px; font-weight: 600; }
-  .vc .t2 { grid-area: 1 / 6 / 3 / 9; background: oklch(0.3 0.12 290); color: oklch(0.97 0.01 290); }
-  .vc .t3 { grid-area: 1 / 9 / 3 / 11; background: var(--sheet); }
-  .vc .t4 { grid-area: 1 / 11 / 3 / 13; background: oklch(0.7 0.17 18); color: oklch(0.2 0.06 15); }
-  .vc .big { font-size: 46px; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
-  .vc .t2 .big em { font-style: normal; color: var(--marigold); }
-  .vc .cap { margin-top: auto; font-size: 14.5px; font-weight: 600; line-height: 1.3; }
-  .vc .t5 { grid-area: 4 / 1 / 7 / 6; background: var(--sheet); gap: 8px; }
-  .vc .t5 .note { font-size: 14.5px; line-height: 1.5; }
-  .vc .t5 .from { margin-top: auto; font-family: var(--pen-face); font-weight: 500; color: var(--pen); font-size: 30px; line-height: 1; rotate: -3deg; transform-origin: 0 100%; }
-  .vc .t6 { grid-area: 3 / 6 / 7 / 10; background: oklch(0.92 0.045 292); gap: 10px; }
-  .vc .t6 .k { color: oklch(0.42 0.14 288); }
-  .vc .t6 .slips q { background: var(--sheet); font-size: 19px; }
-  .vc .t6 .cap { color: oklch(0.3 0.1 288); }
-  .vc .t7 { grid-area: 3 / 10 / 7 / 13; position: relative; background: oklch(0.27 0.115 288); color: oklch(0.97 0.01 290); gap: 12px; }
-  .vc .t7 p { font-size: 14.5px; line-height: 1.45; color: oklch(0.88 0.04 290); }
-  .vc .t7 .who { flex: none; margin-top: auto; }
-  .vc .t7 .sig { color: var(--marigold); }
-  .vc .t7 .accept { align-self: stretch; text-align: center; }
-  .vc .t7 .stamp { right: 14px; top: 86px; color: oklch(0.72 0.19 22); }
-  .vc .ps { color: var(--marigold); }
+  /* look B: night. Words straight on the sky, chat bubbles for the excuses */
+  body[data-v="b"] .pg h2 { font-size: 3.3em; }
+  body[data-v="b"] .card { width: min(100%, 44em); }
 
-  .picker { position: fixed; z-index: 6; left: 50%; bottom: 10px; translate: -50% 0; display: flex; gap: 4px; padding: 5px;
-    border-radius: 999px; background: oklch(0.14 0.05 290 / .92); box-shadow: 0 0 0 1px oklch(0.6 0.12 290 / .4); font-family: var(--print-face); }
+  /* look C: colour. One loud page per thought */
+  body[data-v="c"] .deck[data-tone="marigold"] { background: var(--marigold); --ink: var(--print); --soft: oklch(0.36 0.08 70); --hl: oklch(0.3 0.13 288);
+    --pen-c: oklch(0.3 0.13 288); --btn-bg: oklch(0.27 0.115 288); --btn-fg: oklch(0.97 0.01 290); --chrome: var(--print); }
+  body[data-v="c"] .deck[data-tone="violet"] { background: oklch(0.3 0.13 290); }
+  body[data-v="c"] .deck[data-tone="rose"] { background: oklch(0.7 0.17 18); --ink: oklch(0.2 0.06 15); --soft: oklch(0.34 0.09 15); --hl: oklch(0.99 0.004 290);
+    --pen-c: oklch(0.24 0.08 290); --btn-bg: oklch(0.2 0.06 15); --btn-fg: oklch(0.97 0.01 290); --chrome: oklch(0.2 0.06 15); }
+  body[data-v="c"] .deck[data-tone="lilac"] { background: oklch(0.9 0.055 292); --ink: oklch(0.25 0.1 288); --soft: oklch(0.42 0.1 288); --hl: oklch(0.5 0.2 20);
+    --pen-c: var(--pen); --btn-bg: oklch(0.27 0.115 288); --btn-fg: oklch(0.97 0.01 290); --chrome: oklch(0.25 0.1 288); }
+  body[data-v="c"] .pg h2 { font-size: 3.9em; line-height: .96; letter-spacing: -.04em; }
+  body[data-v="c"] .kick { color: var(--ink); opacity: .75; }
+  body[data-v="c"] .quotes q { background: none; padding: 0; border-radius: 0; font-family: var(--pen-face); font-size: 1.75em; color: var(--pen-c); }
+  body[data-v="c"] .quotes q.me { font-family: var(--print-face); font-size: 1.15em; font-weight: 700; background: var(--btn-bg); color: var(--btn-fg); padding: .55em .9em; border-radius: .5em; }
+  body[data-v="c"] .deck[data-tone="lilac"] .stamp, body[data-v="c"] .deck[data-tone="marigold"] .stamp { color: var(--stamp); }
+
+  @media (min-width: 761px) { body[data-v="b"] .deck, body[data-v="c"] .deck { font-size: clamp(14.5px, min(1.85vw, 3vh), 28px); } }
+  .picker { position: fixed; z-index: 6; right: 10px; bottom: 10px; display: flex; gap: 4px; padding: 5px;
+    border-radius: 999px; background: oklch(0.14 0.05 290 / .92); box-shadow: 0 0 0 1px oklch(0.6 0.12 290 / .4); }
   .picker button { border: 0; border-radius: 999px; padding: 8px 14px; font: 600 13px/1 var(--print-face); cursor: pointer;
     background: none; color: oklch(0.86 0.05 290); }
   .picker button[aria-pressed="true"] { background: var(--marigold); color: var(--print); }
 
   @media (max-width: 760px) {
-    .letter-scene { justify-content: flex-start; padding: 14px 12px 84px; }
-    .fit { width: 100% !important; height: auto !important; }
-    .canvas { position: static; width: auto; height: auto; transform: none !important; }
-    .sheet { position: static; }
-    .va { grid-template-columns: 1fr; }
-    .va .side { padding: 28px 24px; gap: 26px; }
-    .va h1 { font-size: 60px; }
-    .va .main { padding: 26px 24px 30px; gap: 20px; }
-    .va .cols { grid-template-columns: 1fr; gap: 20px; }
-    .signs { flex-wrap: wrap; row-gap: 22px; }
-    .who { flex: 1 1 40%; }
-    .accept { flex: 1 1 100%; padding-block: 17px; }
-    .va .stamp { right: 18px; bottom: 96px; }
-    .va .ps { position: static; }
-    .vb { padding: 28px 22px 30px; display: block !important; }
-    body:not([data-v="b"]) .vb { display: none !important; }
-    .vb .top { flex-direction: column; gap: 2px; }
-    .vb h1 { font-size: 42px; }
-    .vb .path { grid-template-columns: 1fr; gap: 16px; margin: 26px 0; }
-    .vb .path::before { left: 8px; right: auto; top: 6px; bottom: 34px; width: 3px; height: auto;
-      background: linear-gradient(180deg, oklch(0.62 0.13 290), var(--marigold)); transform-origin: 50% 0; }
-    .vb .stop { padding: 0 0 0 34px; }
-    .vb .low { grid-template-columns: 1fr; gap: 26px; }
-    .vb .right { gap: 14px; }
-    .vb .stamp { right: 10px; bottom: 90px; }
-    .vc { display: flex !important; flex-direction: column; gap: 12px; }
-    body:not([data-v="c"]) .vc { display: none !important; }
-    .vc .t { padding: 22px; }
-    .vc .t1 { min-height: 250px; }
-    .vc .t1 b { font-size: 54px; }
-    .vc .t2, .vc .t3, .vc .t4 { gap: 14px; }
-    .vc .t7 .who { margin-top: 8px; }
+    .deck { font-size: clamp(14px, 4.1vw, 18px); }
+    .pg { padding: 4.6em 1.1em 5.4em; }
+    .pg h2 { font-size: 2.05em; }
+    body[data-v="b"] .pg h2 { font-size: 2.2em; }
+    body[data-v="c"] .pg h2 { font-size: 2.5em; }
+    body[data-v="a"] .card { padding: 1.7em 1.5em 1.8em 1.9em; }
+    .body p { font-size: 1.06em; }
+    .facts dd.role { font-size: 1.6em; }
+    .stamp { width: 6.4em; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -382,115 +333,102 @@
       </defs>
     </svg>
 
-    <div class="fit" id="fit"><div class="canvas" id="canvas">
+    <div class="deck" id="deck" data-tone="violet">
+      <div class="bars" id="bars" aria-hidden="true"></div>
 
-      <!-- version A: the official one -->
-      <article class="sheet va" aria-label="Offer letter">
-        <div class="side">
-          <p class="no" data-r>No. 001 of 2027</p>
-          <h1 data-r>Offer letter</h1>
-          <div class="facts">
-            <div data-r><small>Offered to</small><b>Deeksha Jagarlamudi</b></div>
-            <div data-r><small>Position</small><b class="role">Python AI Engineer</b><i>Previously HR. Switched the hard way.</i></div>
-            <div data-r><small>Starting</small><b>1 January 2027</b></div>
-            <div data-r><small>Joining bonus</small><b>One big, big chicken party</b><i>You gave up chicken until this job. I remember.</i></div>
-          </div>
-        </div>
-        <div class="main">
-          <p class="dear" data-r>Dear Deekshu,</p>
-          <div class="cols">
-            <div data-r>
-              <p class="k">Why you</p>
-              <ul>
-                <li><b>You switched domains.</b> HR to Python and AI. That is never easy.</li>
-                <li><b>Office five days a week,</b> then class at 7 or 8 PM. Every night.</li>
-                <li><b>Hurdles at work and at home.</b> You stood your ground.</li>
-              </ul>
-            </div>
-            <div data-r>
-              <p class="k">Excuses on record</p>
-              <div class="slips">
-                <q>Suuuu, not interested. Let&rsquo;s start after dinner.</q>
-                <q>Suuuu please, it&rsquo;s Friday night.</q>
-                <q>Suuuu please, I have a headache.</q>
-              </div>
-              <p>All fair. You showed up anyway.</p>
-            </div>
-          </div>
-          <p class="note" data-r>I pushed you. Some evenings I practically tortured you into that class, and you still came with a smile and your whole heart. <strong>I am proud of you from the bottom of mine.</strong> So I am manifesting this for you, in writing, with your name on it. Walk into 2027 with your head held high. I want the absolute best for you, always.</p>
-          <div class="signs" data-r>
-            <span class="who"><small>Offered by</small><span class="line"><span class="sig">Your Suuuu</span></span></span>
-            <span class="who"><small>Accepted by</small><span class="line"><span class="sig hers" aria-hidden="true">Deekshu</span></span></span>
-            <button class="accept">Sign and accept</button>
-          </div>
-          <div class="stamp" aria-hidden="true"><svg><use href="#stampArt"/></svg></div>
-          <p class="ps"></p>
-        </div>
-      </article>
+      <section class="pg" data-tone="marigold" aria-label="The offer"><div class="card">
+        <p class="kick" data-r>Offer letter, no. 001 of 2027</p>
+        <h2 data-r>Dear Deekshu, this one has your name on it.</h2>
+        <dl class="facts" data-r>
+          <dt>Offered to</dt><dd>Deeksha Jagarlamudi</dd>
+          <dt>Position</dt><dd class="role">Python AI Engineer</dd>
+          <dt>Starting</dt><dd>2027, your year</dd>
+        </dl>
+        <div class="body" data-r><p>Before you sign, read the next few pages. They are the reasons this offer is yours.</p></div>
+      </div></section>
 
-      <!-- version B: the journey -->
-      <article class="sheet vb" aria-label="Offer letter">
-        <div class="top" data-r><span>Offer letter no. 001 of 2027</span><span>For Deeksha Jagarlamudi</span></div>
-        <h1 data-r>From HR to <em>Python AI Engineer.</em></h1>
-        <div class="path" data-r>
-          <div class="stop"><b>HR</b><span>where you started</span></div>
-          <div class="stop"><b>Office, five days a week</b><span>and still not done for the day</span></div>
-          <div class="stop"><b>Class at 7 or 8 PM</b><span>every night, hurdles and all</span></div>
-          <div class="stop"><b>Python AI Engineer</b><span>starting 1 January 2027</span></div>
+      <section class="pg" data-tone="violet" aria-label="The switch"><div class="card">
+        <p class="kick" data-r>1. The switch</p>
+        <h2 data-r>Switching domains is not at all an easy thing.</h2>
+        <div class="body" data-r>
+          <p>You started in HR. Then you decided to become a Python AI Engineer, and that road has been far from smooth.</p>
+          <p>You faced a lot of hurdles, personal and professional. <strong>But you stood your ground and gave it your best.</strong></p>
         </div>
-        <div class="low">
-          <div class="chat" data-r>
-            <small>Excuses on record</small>
-            <q>Suuuu, not interested. Let&rsquo;s start after dinner.</q>
-            <q>Suuuu please, it&rsquo;s Friday night.</q>
-            <q>Suuuu please, I have a headache.</q>
-            <q class="me">Class in 10 minutes, Deekshu.</q>
-            <p>And you came. Every single time.</p>
-          </div>
-          <div class="right">
-            <p class="dear" data-r>Dear Deekshu,</p>
-            <p class="note" data-r>Switching domains is never easy, and you did it anyway. I pushed you, some evenings I practically tortured you, and you still gave it your whole heart. <strong>I am proud of you from the bottom of mine.</strong> So I am manifesting this for you, in writing. You gave up chicken until this job, so the day it lands we throw a big, big chicken party. Walk into 2027 with your head held high. I want the absolute best for you, always.</p>
-            <div class="signs" data-r>
-              <span class="who"><small>Offered by</small><span class="line"><span class="sig">Your Suuuu</span></span></span>
-              <span class="who"><small>Accepted by</small><span class="line"><span class="sig hers" aria-hidden="true">Deekshu</span></span></span>
-              <button class="accept">Sign and accept</button>
-            </div>
-            <div class="stamp" aria-hidden="true"><svg><use href="#stampArt"/></svg></div>
-            <p class="ps"></p>
-          </div>
-        </div>
-      </article>
+      </div></section>
 
-      <!-- version C: the tiles -->
-      <article class="sheet vc" aria-label="Offer letter">
-        <div class="t t1" data-r><h1>Offer letter, no. 001 of 2027</h1><b>Python AI Engineer</b><span>For Deeksha Jagarlamudi. Starts 1 January 2027.</span></div>
-        <div class="t t2" data-r><p class="big">HR to <em>AI</em></p><p class="cap">One domain switched. Never easy. You did it anyway.</p></div>
-        <div class="t t3" data-r><p class="big">0</p><p class="cap">chicken until the job lands. Then a big, big chicken party.</p></div>
-        <div class="t t4" data-r><p class="big">7 PM</p><p class="cap">class every night, after five office days a week</p></div>
-        <div class="t t5" data-r>
-          <p class="dear">Dear Deekshu,</p>
-          <p class="note">I pushed you. Some evenings I practically tortured you into that class, and you still came with your whole heart. <strong>I am proud of you from the bottom of mine.</strong> Walk into 2027 with your head held high. I want the absolute best for you, always.</p>
-          <p class="from">Your Suuuu</p>
+      <section class="pg" data-tone="lilac" aria-label="The routine"><div class="card">
+        <p class="kick" data-r>2. The routine</p>
+        <h2 data-r>Office five days a week. Then class at 7 or 8 PM. Every day.</h2>
+        <div class="body" data-r>
+          <p>For more than a year, your day did not end when the office did. You came home and opened the laptop again, with me.</p>
+          <p>That is no small feat, Deekshu. <strong>And you gave it your all every single time.</strong></p>
         </div>
-        <div class="t t6" data-r>
-          <p class="k">Excuses on record</p>
-          <div class="slips">
-            <q>Suuuu, not interested. Let&rsquo;s start after dinner.</q>
-            <q>Suuuu please, it&rsquo;s Friday night.</q>
-            <q>Suuuu please, I have a headache.</q>
-          </div>
-          <p class="cap">All fair. Hurdles at work and at home too. You showed up anyway, every single time.</p>
+      </div></section>
+
+      <section class="pg" data-tone="rose" aria-label="The excuses"><div class="card">
+        <p class="kick" data-r>3. The excuses</p>
+        <h2 data-r>Your excuses were very cute.</h2>
+        <div class="quotes" data-r>
+          <q>Suuuu, not interested, let&rsquo;s start after dinner.</q>
+          <q>Suuuu please, it&rsquo;s Friday night.</q>
+          <q>Suuuu please, I have a headache.</q>
         </div>
-        <div class="t t7" data-r>
-          <p>I am manifesting this one for you, in writing, with your name on it.</p>
+        <div class="body" data-r><p>Every one of them is totally understandable, because what you are doing is genuinely hard.</p></div>
+      </div></section>
+
+      <section class="pg" data-tone="violet" aria-label="The teacher"><div class="card">
+        <p class="kick" data-r>4. The strict teacher</p>
+        <h2 data-r>And I was always pushing you from behind.</h2>
+        <div class="body" data-r>
+          <p>Some days I said very strictly that you need to attend the class. Some days I saw your cute, sad face in the middle of it and said, in a harsh tone:</p>
+        </div>
+        <div class="quotes" data-r><q class="me">If you&rsquo;re not interested, then let&rsquo;s end the class here.</q></div>
+        <div class="body" data-r>
+          <p>Some days I really ended it. Some days I understood. I am sorry for the harsh days. I was strict only because I believe in you.</p>
+          <p>I practically tortured you to attend. <strong>You always took it positively, and came with your full heart.</strong></p>
+        </div>
+      </div></section>
+
+      <section class="pg" data-tone="marigold" aria-label="The joining bonus"><div class="card">
+        <p class="kick" data-r>5. The joining bonus</p>
+        <h2 data-r>One big, big chicken party.</h2>
+        <div class="body" data-r>
+          <p>You prayed not to eat chicken until you get your job. I have not forgotten that for a single day.</p>
+          <p><strong>The day your offer letter lands, we do a big, big chicken party.</strong> That is a promise, in writing.</p>
+        </div>
+      </div></section>
+
+      <section class="pg" data-tone="lilac" aria-label="From my heart"><div class="card">
+        <p class="kick" data-r>6. Straight from my heart</p>
+        <h2 data-r>You worked very hard for this.</h2>
+        <div class="body" data-r>
+          <p>Now it is time for you to begin your new journey. Manifestation is greater than anything else, so here is your offer letter before the real one arrives.</p>
+          <p>I really hope you do the best in your life and give your 100%, so that you will be proud of yourself and make your family proud.</p>
+          <p>I appreciate your dedication from the bottom of my heart. <strong>I want the absolute best for you, and I always want you to hold your head high.</strong></p>
+        </div>
+        <button class="pill voice" id="voiceBtn" hidden data-r>Hear it in my voice</button>
+        <p class="voice-todo" id="voiceTodo" hidden>Voice message slot: add voice.mp3 to the repo and a play button appears here.</p>
+        <audio id="voice" preload="none"></audio>
+      </div></section>
+
+      <section class="pg" data-tone="violet" aria-label="Sign here"><div class="card" id="signCard">
+        <p class="kick" data-r>7. Sign here</p>
+        <h2 data-r>Happy New Year, Deekshu. Python AI Engineer, 2027.</h2>
+        <div class="body" data-r><p>These words are straight from my heart. If you accept, sign below.</p></div>
+        <div class="signs" data-r>
+          <span class="who"><small>Offered by</small><span class="line"><span class="sig">Your Suuuu</span></span></span>
           <span class="who"><small>Accepted by</small><span class="line"><span class="sig hers" aria-hidden="true">Deekshu</span></span></span>
-          <button class="accept">Sign and accept</button>
-          <div class="stamp" aria-hidden="true"><svg><use href="#stampArt"/></svg></div>
-          <p class="ps"></p>
+          <button class="pill accept" id="accept">Sign and accept</button>
         </div>
-      </article>
+        <div class="stamp" aria-hidden="true"><svg><use href="#stampArt"/></svg></div>
+        <p class="ps" id="ps"></p>
+      </div></section>
 
-    </div></div>
+      <div class="nav">
+        <button class="pill back" id="back" hidden>Back</button>
+        <button class="pill" id="next">Next</button>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -510,22 +448,59 @@
   function $(id) { return document.getElementById(id); }
   var env = $('env'), peek = $('peek'), flap = $('flap'), seal = $('seal'), rule = $('rule'), envScene = $('envScene'), letterScene = $('letterScene');
   var statusEl = $('status'), clock = $('clock'), hint = $('hint');
-  var fit = $('fit'), canvas = $('canvas');
-  var VERSIONS = { a: 'Official', b: 'Journey', c: 'Tiles' };
+  var deck = $('deck'), bars = $('bars'), back = $('back'), next = $('next');
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.pg')), page = 0;
+  var VERSIONS = { a: 'Paper', b: 'Night', c: 'Colour' };
   var version = VERSIONS[params.get('v')] ? params.get('v') : 'a';
   document.body.dataset.v = version;
-  function activeSheet() { return document.querySelector('.sheet.v' + version); }
+  pages.forEach(function () { bars.appendChild(document.createElement('i')); });
 
-  // laptop: the whole letter is one 1120 x 640 sheet scaled to fit the screen; phone: it stacks and scrolls
-  function fitSheet() {
-    if (innerWidth <= 760) { fit.style.width = fit.style.height = canvas.style.transform = ''; return; }
-    var k = Math.min((innerWidth - 32) / 1120, (innerHeight - 32) / 640, 1.3);
-    fit.style.width = 1120 * k + 'px'; fit.style.height = 640 * k + 'px';
-    canvas.style.transform = 'scale(' + k + ')';
+  function go(n, dir) {
+    n = Math.max(0, Math.min(pages.length - 1, n));
+    var old = pages[page], cur = pages[n];
+    page = n;
+    pages.forEach(function (p, k) { p.classList.toggle('on', k === n); bars.children[k].classList.toggle('on', k <= n); });
+    deck.dataset.tone = cur.dataset.tone;
+    back.hidden = n === 0;
+    next.hidden = n === pages.length - 1;
+    if (canAnimate && old !== cur) {
+      var dx = (dir || 1) * 46;
+      cur.querySelector('.card').animate([{ opacity: 0, transform: 'translateX(' + dx + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 520, easing: EXPO });
+      rise(cur, 120);
+    }
   }
-  addEventListener('resize', fitSheet);
-  fitSheet();
+  function rise(pg, delay) {
+    if (!canAnimate) return;
+    pg.querySelectorAll('[data-r]').forEach(function (el, k) {
+      el.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 720, delay: delay + k * 110, easing: QUINT, fill: 'backwards' });
+    });
+  }
+  next.onclick = function () { go(page + 1, 1); };
+  back.onclick = function () { go(page - 1, -1); };
+  addEventListener('keydown', function (e) {
+    if ($('letterScene').hidden) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') go(page + 1, 1);
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(page - 1, -1);
+  });
+  var tx = null;
+  deck.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  deck.addEventListener('touchend', function (e) {
+    if (tx === null) return;
+    var d = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(d) > 60) go(page + (d < 0 ? 1 : -1), d < 0 ? 1 : -1);
+  }, { passive: true });
+  go(0);
 
+  // your voice message: drop voice.mp3 next to index.html and the play button shows up on page 7
+  var voice = $('voice'), voiceBtn = $('voiceBtn');
+  fetch('voice.mp3', { method: 'HEAD' }).then(function (r) {
+    if (r.ok) { voice.src = 'voice.mp3'; voiceBtn.hidden = false; }
+    else if (preview) $('voiceTodo').hidden = false;
+  }).catch(function () { if (preview) $('voiceTodo').hidden = false; });
+  voiceBtn.onclick = function () { if (voice.paused) voice.play(); else voice.pause(); };
+  voice.onplay = function () { voiceBtn.classList.add('playing'); voiceBtn.textContent = 'Pause'; };
+  voice.onpause = voice.onended = function () { voiceBtn.classList.remove('playing'); voiceBtn.textContent = 'Hear it in my voice'; };
 
   var tries = 0;
   try { tries = parseInt(localStorage.getItem('earlyTries') || '0', 10) || 0; } catch (e) {}
@@ -649,7 +624,7 @@
     env.classList.remove('ready', 'beckon');
     if (tries > 0) {
       var note = 'p.s. you tried to open this ' + tries + (tries === 1 ? ' time' : ' times') + ' before midnight.';
-      document.querySelectorAll('.ps').forEach(function (el) { el.textContent = note; });
+      $('ps').textContent = note;
     }
     if (!canAnimate) { showSheet(); return; }
 
@@ -665,47 +640,31 @@
       { duration: 820, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
 
     lift.onfinish = function () {
-      // 2. that sheet grows into the full offer letter, 3. its parts arrive in reading order
+      // 2. that sheet grows into page one of the offer letter
       var from = peek.getBoundingClientRect();
       showSheet();
-      var to = fit.getBoundingClientRect();
-      var h = Math.min(to.height, innerHeight);
-      fit.style.transformOrigin = '0 0';
-      fit.animate([
-        { transform: 'translate(' + (from.left - to.left) + 'px,' + (from.top - to.top) + 'px) scale(' + (from.width / to.width) + ',' + (from.height / h) + ')', opacity: .9 },
-        { transform: 'none', opacity: 1 }
+      var card = pages[0].querySelector('.card'), to = card.getBoundingClientRect();
+      card.animate([
+        { transformOrigin: '0 0', transform: 'translate(' + (from.left - to.left) + 'px,' + (from.top - to.top) + 'px) scale(' + (from.width / to.width) + ',' + (from.height / to.height) + ')', opacity: .85 },
+        { transformOrigin: '0 0', transform: 'none', opacity: 1 }
       ], { duration: 820, easing: EXPO });
-      reveal(380);
+      rise(pages[0], 380);
     };
   }
 
-  function reveal(delay) {
-    if (!canAnimate) return;
-    var sheet = activeSheet();
-    sheet.querySelectorAll('[data-r]').forEach(function (el, n) {
-      el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }],
-        { duration: 700, delay: delay + n * 75, easing: QUINT, fill: 'backwards' });
-    });
-    var line = sheet.querySelector('.path');
-    if (line) line.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 1500, delay: delay + 300, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'backwards' });
-  }
-
-  document.querySelectorAll('.accept').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var sheet = btn.closest('.sheet');
-      if (sheet.classList.contains('accepted')) return;
-      sheet.classList.add('accepted');
-      btn.textContent = 'Accepted. Welcome to 2027.';
-      btn.disabled = true;
-      setTimeout(function () {
-        if (navigator.vibrate) { try { navigator.vibrate(35); } catch (e) {} }
-        if (canAnimate) sheet.animate([{ transform: 'translateY(3px)' }, { transform: 'none' }], { duration: 260, easing: QUINT });
-        salvo(9, 2200);
-      }, reduced ? 0 : 1150);
-    });
+  $('accept').addEventListener('click', function () {
+    var card = $('signCard'), btn = this;
+    if (card.classList.contains('accepted')) return;
+    card.classList.add('accepted');
+    btn.textContent = 'Accepted. Welcome to 2027.';
+    btn.disabled = true;
+    setTimeout(function () {
+      if (navigator.vibrate) { try { navigator.vibrate(35); } catch (e) {} }
+      salvo(9, 2200);
+    }, reduced ? 0 : 1150);
   });
 
-  // only you see this: version switcher on ?preview links (add &open to skip straight to the letter)
+  // only you see this: look switcher on ?preview links (add &open to skip straight to the letter)
   if (preview) {
     var bar = document.createElement('div');
     bar.className = 'picker';
@@ -717,12 +676,12 @@
         version = key; document.body.dataset.v = key;
         bar.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
         params.set('v', key); history.replaceState(null, '', '?' + params.toString().replace(/=(&|$)/g, '$1'));
-        if (!letterScene.hidden) { window.scrollTo(0, 0); reveal(0); }
+        rise(pages[page], 0);
       };
       bar.appendChild(b);
     });
     document.body.appendChild(bar);
-    if (params.has('open')) { opened = true; unlocked = true; clearInterval(idleTimer); showSheet(); reveal(100); }
+    if (params.has('open')) { opened = true; unlocked = true; clearInterval(idleTimer); showSheet(); rise(pages[0], 100); }
   }
 
   /* ---------- sky ---------- */
