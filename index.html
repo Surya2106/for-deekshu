@@ -8,7 +8,7 @@
 <title>For Deekshu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,400;0,500;0,700;1,400&family=Edu+SA+Beginner:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Edu+SA+Beginner:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
 <style>
   :root {
     /* violet night, one marigold envelope, white sheet, pen ink, crimson stamp */
@@ -25,7 +25,7 @@
     --pen: oklch(0.36 0.16 278);
     --stamp: oklch(0.55 0.21 20);
 
-    --print-face: "Besley", "Clarendon", Georgia, serif;
+    --print-face: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
     --pen-face: "Edu SA Beginner", "Bradley Hand", "Segoe Print", cursive;
     --sign-face: "Mrs Saint Delafield", "Snell Roundhand", cursive;
 
@@ -44,6 +44,7 @@
     background-attachment: fixed;
     color: var(--dusk-text);
     font-family: var(--print-face);
+    font-synthesis: none;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
@@ -159,63 +160,178 @@
   .hint { margin-top: 14px; font-style: italic; font-size: 1.05rem; min-height: 1.5em; color: var(--dusk-text); }
   .hint.nudge { font-family: var(--pen-face); font-style: normal; font-size: 1.3rem; color: var(--marigold); }
 
-  /* ---------- scene 2: the sheet ---------- */
-  .letter-scene { justify-content: flex-start; padding-top: clamp(22px, 5vh, 60px); padding-bottom: 72px; }
-  .sheet-wrap { width: min(100%, 560px); filter: drop-shadow(0 26px 34px oklch(0.08 0.05 290 / .6)); }
-  .sheet { perspective: 1500px; }
-  .fold { position: relative; background: var(--sheet); color: var(--print); transform-origin: 50% 0; }
-  .fold + .fold { box-shadow: inset 0 1px 0 oklch(0.24 0.04 288 / .09), inset 0 7px 9px -8px oklch(0.24 0.04 288 / .22); }
-  .fold:first-child { transform-origin: 0 0; border-radius: 2px 2px 0 0; overflow: hidden; }
-  .fold:last-child { border-radius: 0 0 2px 2px; }
-  .shade { position: absolute; inset: 0; pointer-events: none; opacity: 0;
-    background: linear-gradient(180deg, oklch(0.2 0.06 288 / .55), oklch(0.2 0.06 288 / .15)); }
+  /* ---------- scene 2: the offer letter, three versions ---------- */
+  .letter-scene { padding: 16px; }
+  .fit { position: relative; flex: none; }
+  .canvas { position: absolute; left: 0; top: 0; width: 1120px; height: 640px; transform-origin: 0 0; }
+  .sheet { display: none; position: absolute; inset: 0; font-family: var(--print-face); color: var(--print); }
+  body[data-v="a"] .va, body[data-v="b"] .vb, body[data-v="c"] .vc { display: grid; }
 
-  .note { padding: clamp(22px, 6vw, 34px) 7% clamp(24px, 6vw, 36px); }
-  .note p {
-    font-family: var(--pen-face); color: var(--pen);
-    font-size: clamp(1.22rem, 4.9vw, 1.42rem); line-height: 1.62; text-wrap: pretty;
-  }
-  .note p + p { margin-top: .75em; }
+  .k { font-size: 12.5px; font-weight: 700; letter-spacing: .01em; }
+  .hand { font-family: var(--pen-face); color: var(--pen); }
+  .dear { font-family: var(--pen-face); color: var(--pen); font-size: 30px; line-height: 1; }
+  .note { font-size: 15.5px; line-height: 1.55; text-wrap: pretty; }
+  .note strong { font-weight: 700; }
 
-  .close { padding: clamp(20px, 5vw, 30px) 7% clamp(26px, 7vw, 40px); }
-  .sigrow { display: flex; align-items: flex-end; gap: 12px; min-height: 64px; }
-  .sigrow + .sigrow { margin-top: 6px; }
-  .sigrow .lab2 { flex: none; width: 6.2em; font-style: italic; font-size: .95rem; color: var(--print-soft); padding-bottom: 7px; }
-  .sigline { flex: 1; border-bottom: 1.5px dotted oklch(0.6 0.04 288); height: 60px; position: relative; }
-  .sig { position: absolute; left: 6px; bottom: -14px; font-family: var(--sign-face); color: var(--pen);
-    font-size: 3.5rem; line-height: 1; white-space: nowrap; padding: 0 12px 6px 0; }
+  .signs { display: flex; align-items: flex-end; gap: 18px; }
+  .who { flex: 1; min-width: 0; }
+  .who small { display: block; font-size: 12.5px; font-weight: 600; opacity: .7; }
+  .who .line { display: block; position: relative; height: 46px; border-bottom: 1.5px dotted currentColor; }
+  .sig { position: absolute; left: 4px; bottom: 1px; font-family: var(--pen-face); font-weight: 500; color: var(--pen);
+    font-size: 31px; line-height: 1; rotate: -3deg; transform-origin: 0 100%; white-space: nowrap; padding: 0 12px 6px 0; }
   .sig.hers { clip-path: inset(-20% 100% -20% 0); }
   .accepted .sig.hers { clip-path: inset(-20% 0 -20% 0); transition: clip-path 1s cubic-bezier(.65, 0, .35, 1) .1s; }
-
   .accept {
-    display: block; width: 100%; margin-top: 30px; padding: 17px 16px;
-    font-family: var(--print-face); font-weight: 500; font-size: 1.08rem;
-    color: var(--sheet); background: var(--pen); border: 0; border-radius: 3px; cursor: pointer;
-    transition: background .2s ease, transform .12s ease;
-    touch-action: manipulation;
+    flex: none; padding: 14px 22px; font: 700 15.5px/1 var(--print-face);
+    color: var(--print); background: var(--marigold); border: 0; border-radius: 999px; cursor: pointer;
+    transition: background .2s ease, transform .12s ease; touch-action: manipulation;
   }
-  .accept:hover { background: oklch(0.42 0.17 278); }
-  .accept:active { transform: scale(.98); }
+  .accept:hover { background: oklch(0.86 0.16 88); }
+  .accept:active { transform: scale(.97); }
   .accept:focus-visible { outline: 2px solid var(--stamp); outline-offset: 3px; }
-  .accepted .accept { background: none; color: var(--print); font-style: italic; font-weight: 400; cursor: default; padding-block: 8px; }
-  .ps { margin-top: 14px; text-align: center; font-family: var(--pen-face); font-size: 1.12rem; color: var(--stamp); }
-  .ps:empty { display: none; }
-
-  .stamp {
-    position: absolute; right: 3%; top: 46px; width: clamp(104px, 30vw, 132px); aspect-ratio: 1;
-    color: var(--stamp); mix-blend-mode: multiply; pointer-events: none;
-    opacity: 0; transform: rotate(-13deg) scale(1.7);
-  }
-  .accepted .stamp { opacity: .9; transform: rotate(-13deg) scale(1);
+  .accepted .accept { background: none; color: inherit; font-weight: 500; cursor: default; padding-inline: 0; }
+  .stamp { position: absolute; width: 118px; aspect-ratio: 1; color: var(--stamp); pointer-events: none;
+    opacity: 0; transform: rotate(-13deg) scale(1.7); }
+  .accepted .stamp { opacity: .92; transform: rotate(-13deg) scale(1);
     transition: transform .22s cubic-bezier(.5, 0, .9, .4) .95s, opacity .12s linear .95s; }
   .stamp svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .ps { font-family: var(--pen-face); font-size: 15px; color: var(--stamp); }
+  .ps:empty { display: none; }
+
+  /* --- version A: the official one --- */
+  .va { grid-template-columns: 392px 1fr; background: var(--sheet); border-radius: 18px; overflow: hidden; }
+  .va .side { background: oklch(0.27 0.115 288); color: oklch(0.97 0.01 290); padding: 38px 36px 34px;
+    display: flex; flex-direction: column; }
+  .va .side .no { font-size: 13px; font-weight: 600; color: var(--marigold); }
+  .va h1 { margin-top: 10px; font-size: 76px; font-weight: 800; line-height: .9; letter-spacing: -.035em; color: var(--marigold); }
+  .va .facts { margin-top: auto; display: grid; gap: 16px; }
+  .va .facts small { display: block; font-size: 12.5px; font-weight: 600; color: oklch(0.78 0.07 290); }
+  .va .facts b { display: block; font-size: 23px; font-weight: 600; line-height: 1.15; }
+  .va .facts b.role { font-size: 37px; font-weight: 800; letter-spacing: -.02em; line-height: 1; color: var(--marigold); }
+  .va .facts i { display: block; margin-top: 5px; font-style: normal; font-size: 13.5px; color: oklch(0.86 0.05 290); }
+  .va .main { position: relative; padding: 32px 40px 28px 38px; display: flex; flex-direction: column; gap: 16px; }
+  .va .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+  .va .k { color: oklch(0.5 0.16 60); margin-bottom: 8px; }
+  .va ul { list-style: none; padding: 0; display: grid; gap: 9px; font-size: 15px; line-height: 1.4; }
+  .va li b { font-weight: 700; }
+  .slips { display: grid; gap: 7px; justify-items: start; }
+  .slips q { quotes: none; font-family: var(--pen-face); font-size: 18.5px; line-height: 1.2; color: var(--pen);
+    background: oklch(0.94 0.075 92); padding: 5px 11px 6px; border-radius: 3px; }
+  .slips q:nth-child(1) { rotate: -1.4deg; }
+  .slips q:nth-child(2) { rotate: 1.1deg; margin-left: 14px; }
+  .slips q:nth-child(3) { rotate: -.7deg; }
+  .slips + p { margin-top: 9px; font-size: 13.5px; font-weight: 600; }
+  .va .note { font-size: 17px; }
+  .va .signs { margin-top: auto; }
+  .va .stamp { right: 150px; bottom: 60px; mix-blend-mode: multiply; }
+  .va .ps { position: absolute; left: 38px; bottom: 6px; }
+
+  /* --- version B: the journey --- */
+  .vb { grid-template-rows: auto auto auto 1fr; gap: 0; padding: 34px 46px 30px; border-radius: 18px;
+    background: linear-gradient(160deg, oklch(0.3 0.12 290), oklch(0.21 0.085 288));
+    box-shadow: inset 0 0 0 1px oklch(0.6 0.12 290 / .35); color: oklch(0.96 0.015 290); }
+  .vb .top { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 600; color: var(--marigold); }
+  .vb h1 { margin-top: 12px; font-size: 62px; font-weight: 800; letter-spacing: -.035em; line-height: 1; }
+  .vb h1 em { font-style: normal; color: var(--marigold); }
+  .vb .path { position: relative; margin: 30px 0 26px; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .vb .path::before { content: ""; position: absolute; left: 9px; right: 24%; top: 8px; height: 3px; border-radius: 2px;
+    background: linear-gradient(90deg, oklch(0.62 0.13 290), var(--marigold)); transform-origin: 0 50%; }
+  .vb .stop { position: relative; padding-top: 30px; }
+  .vb .stop::before { content: ""; position: absolute; left: 0; top: 0; width: 19px; height: 19px; border-radius: 50%;
+    background: oklch(0.24 0.09 288); border: 3px solid oklch(0.7 0.12 290); box-sizing: border-box; }
+  .vb .stop:last-child::before { background: var(--marigold); border-color: var(--marigold); box-shadow: 0 0 0 6px oklch(0.82 0.16 84 / .25); }
+  .vb .stop b { display: block; font-size: 19px; font-weight: 700; line-height: 1.15; }
+  .vb .stop:last-child b { color: var(--marigold); }
+  .vb .stop span { display: block; margin-top: 3px; font-size: 13.5px; color: oklch(0.84 0.05 290); }
+  .vb .low { display: grid; grid-template-columns: 400px 1fr; gap: 44px; min-height: 0; }
+  .chat { display: flex; flex-direction: column; gap: 7px; align-items: flex-start; }
+  .chat small { font-size: 12.5px; font-weight: 600; color: oklch(0.8 0.07 290); }
+  .chat q { quotes: none; font-size: 15px; line-height: 1.3; padding: 8px 14px; border-radius: 16px 16px 16px 4px;
+    background: oklch(0.38 0.11 290); }
+  .chat q.me { align-self: flex-end; border-radius: 16px 16px 4px 16px; background: var(--marigold); color: var(--print); font-weight: 600; }
+  .chat p { align-self: flex-end; font-size: 13px; font-weight: 600; color: oklch(0.84 0.05 290); }
+  .vb .right { position: relative; display: flex; flex-direction: column; gap: 10px; }
+  .vb .dear, .vb .sig { color: oklch(0.9 0.07 290); }
+  .vb .note { color: oklch(0.93 0.02 290); }
+  .vb .signs { margin-top: auto; }
+  .vb .stamp { right: 140px; bottom: 44px; color: oklch(0.72 0.19 22); }
+  .vb .ps { color: var(--marigold); }
+
+  /* --- version C: the tiles --- */
+  .vc { grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(6, 1fr); gap: 14px; }
+  .vc .t { border-radius: 20px; padding: 22px 24px; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+  .vc .t1 { grid-area: 1 / 1 / 4 / 6; background: var(--marigold); }
+  .vc .t1 h1 { font-size: 15px; font-weight: 700; }
+  .vc .t1 b { margin-top: auto; font-size: 62px; font-weight: 800; letter-spacing: -.04em; line-height: .92; }
+  .vc .t1 span { margin-top: 12px; font-size: 16px; font-weight: 600; }
+  .vc .t2 { grid-area: 1 / 6 / 3 / 9; background: oklch(0.3 0.12 290); color: oklch(0.97 0.01 290); }
+  .vc .t3 { grid-area: 1 / 9 / 3 / 11; background: var(--sheet); }
+  .vc .t4 { grid-area: 1 / 11 / 3 / 13; background: oklch(0.7 0.17 18); color: oklch(0.2 0.06 15); }
+  .vc .big { font-size: 46px; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+  .vc .t2 .big em { font-style: normal; color: var(--marigold); }
+  .vc .cap { margin-top: auto; font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+  .vc .t5 { grid-area: 4 / 1 / 7 / 6; background: var(--sheet); gap: 8px; }
+  .vc .t5 .note { font-size: 14.5px; line-height: 1.5; }
+  .vc .t5 .from { margin-top: auto; font-family: var(--pen-face); font-weight: 500; color: var(--pen); font-size: 30px; line-height: 1; rotate: -3deg; transform-origin: 0 100%; }
+  .vc .t6 { grid-area: 3 / 6 / 7 / 10; background: oklch(0.92 0.045 292); gap: 10px; }
+  .vc .t6 .k { color: oklch(0.42 0.14 288); }
+  .vc .t6 .slips q { background: var(--sheet); font-size: 19px; }
+  .vc .t6 .cap { color: oklch(0.3 0.1 288); }
+  .vc .t7 { grid-area: 3 / 10 / 7 / 13; position: relative; background: oklch(0.27 0.115 288); color: oklch(0.97 0.01 290); gap: 12px; }
+  .vc .t7 p { font-size: 14.5px; line-height: 1.45; color: oklch(0.88 0.04 290); }
+  .vc .t7 .who { flex: none; margin-top: auto; }
+  .vc .t7 .sig { color: var(--marigold); }
+  .vc .t7 .accept { align-self: stretch; text-align: center; }
+  .vc .t7 .stamp { right: 14px; top: 86px; color: oklch(0.72 0.19 22); }
+  .vc .ps { color: var(--marigold); }
+
+  .picker { position: fixed; z-index: 6; left: 50%; bottom: 10px; translate: -50% 0; display: flex; gap: 4px; padding: 5px;
+    border-radius: 999px; background: oklch(0.14 0.05 290 / .92); box-shadow: 0 0 0 1px oklch(0.6 0.12 290 / .4); font-family: var(--print-face); }
+  .picker button { border: 0; border-radius: 999px; padding: 8px 14px; font: 600 13px/1 var(--print-face); cursor: pointer;
+    background: none; color: oklch(0.86 0.05 290); }
+  .picker button[aria-pressed="true"] { background: var(--marigold); color: var(--print); }
+
+  @media (max-width: 760px) {
+    .letter-scene { justify-content: flex-start; padding: 14px 12px 84px; }
+    .fit { width: 100% !important; height: auto !important; }
+    .canvas { position: static; width: auto; height: auto; transform: none !important; }
+    .sheet { position: static; }
+    .va { grid-template-columns: 1fr; }
+    .va .side { padding: 28px 24px; gap: 26px; }
+    .va h1 { font-size: 60px; }
+    .va .main { padding: 26px 24px 30px; gap: 20px; }
+    .va .cols { grid-template-columns: 1fr; gap: 20px; }
+    .signs { flex-wrap: wrap; row-gap: 22px; }
+    .who { flex: 1 1 40%; }
+    .accept { flex: 1 1 100%; padding-block: 17px; }
+    .va .stamp { right: 18px; bottom: 96px; }
+    .va .ps { position: static; }
+    .vb { padding: 28px 22px 30px; display: block !important; }
+    body:not([data-v="b"]) .vb { display: none !important; }
+    .vb .top { flex-direction: column; gap: 2px; }
+    .vb h1 { font-size: 42px; }
+    .vb .path { grid-template-columns: 1fr; gap: 16px; margin: 26px 0; }
+    .vb .path::before { left: 8px; right: auto; top: 6px; bottom: 34px; width: 3px; height: auto;
+      background: linear-gradient(180deg, oklch(0.62 0.13 290), var(--marigold)); transform-origin: 50% 0; }
+    .vb .stop { padding: 0 0 0 34px; }
+    .vb .low { grid-template-columns: 1fr; gap: 26px; }
+    .vb .right { gap: 14px; }
+    .vb .stamp { right: 10px; bottom: 90px; }
+    .vc { display: flex !important; flex-direction: column; gap: 12px; }
+    body:not([data-v="c"]) .vc { display: none !important; }
+    .vc .t { padding: 22px; }
+    .vc .t1 { min-height: 250px; }
+    .vc .t1 b { font-size: 54px; }
+    .vc .t2, .vc .t3, .vc .t4 { gap: 14px; }
+    .vc .t7 .who { margin-top: 8px; }
+  }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
   }
 </style>
 </head>
-<body>
+<body data-v="a">
 <canvas id="stars" aria-hidden="true"></canvas>
 
 <main>
@@ -223,7 +339,12 @@
     <button class="env" id="env" aria-label="A letter for Deekshu" aria-describedby="hint">
       <span class="env-back"></span>
       <span class="flap" id="flap"><i></i></span>
-      <span class="slot"><span class="peek" id="peek" aria-hidden="true"></span></span>
+      <span class="slot"><span class="peek" id="peek" aria-hidden="true"><span class="lh"><span class="lh-in">
+        <span class="lh-top"><b>Offer letter</b><i>No. 001 of 2027</i></span>
+        <span class="row"><span class="lab">Offered to</span><span class="pen">Deeksha Jagarlamudi</span></span>
+        <span class="row"><span class="lab">Position</span><span class="pen">Python AI Engineer</span></span>
+        <span class="row"><span class="lab">Starting</span><span class="pen">1st January 2027</span></span>
+      </span></span></span></span>
       <span class="env-front"></span>
       <span class="addr">
         <span class="to">Deekshu</span>
@@ -239,65 +360,137 @@
   </section>
 
   <section class="scene letter-scene" id="letterScene" hidden>
-    <div class="sheet-wrap">
-      <article class="sheet" id="sheet" aria-label="Letter of offer">
-        <div class="fold" id="fold1">
-          <span class="lh" id="lh">
-            <span class="lh-in">
-              <span class="lh-top"><b>Letter of offer</b><i>No. 001 of 2027</i></span>
-              <span class="row"><span class="lab">Offered to</span><span class="pen">Deeksha Jagarlamudi</span></span>
-              <span class="row"><span class="lab">Position</span><span class="pen">Python AI Engineer</span></span>
-              <span class="row"><span class="lab">Starting</span><span class="pen">1st January 2027</span></span>
-            </span>
-          </span>
-        </div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/>
+        </filter>
+        <path id="arcTop" d="M 18 60 A 42 42 0 0 1 102 60"/>
+        <path id="arcBot" d="M 13 60 A 47 47 0 0 0 107 60"/>
+        <symbol id="stampArt" viewBox="0 0 120 120">
+          <g filter="url(#ink)" fill="none" stroke="currentColor">
+            <circle cx="60" cy="60" r="57" stroke-width="3"/>
+            <circle cx="60" cy="60" r="33" stroke-width="1.2"/>
+            <g fill="currentColor" stroke="none" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="800" text-anchor="middle">
+              <text font-size="12.5" letter-spacing="2.4"><textPath href="#arcTop" startOffset="50%">ACCEPTED</textPath></text>
+              <text font-size="9.5" letter-spacing="1.8"><textPath href="#arcBot" startOffset="50%">1 JANUARY</textPath></text>
+              <text x="60" y="68" font-size="24">2027</text>
+            </g>
+          </g>
+        </symbol>
+      </defs>
+    </svg>
 
-        <div class="fold note" id="fold2">
-          <p>Deekshu,</p>
-          <p>You worked very hard for this. Now it&rsquo;s time for you to begin your new journey.</p>
-          <p>Manifestation is greater than anything else. So here it is in writing, with your name on it.</p>
-          <p>I really hope you do the best in your life and give your hundred percent, so that you&rsquo;ll be proud of yourself and make your family proud.</p>
-          <p>These words come straight from my heart. I always wish the best for you.</p>
-          <p>Happy New Year.</p>
-          <span class="shade"></span>
-        </div>
+    <div class="fit" id="fit"><div class="canvas" id="canvas">
 
-        <div class="fold close" id="fold3">
-          <div class="sigrow">
-            <span class="lab2">Offered by</span>
-            <span class="sigline"><span class="sig">Surya</span></span>
+      <!-- version A: the official one -->
+      <article class="sheet va" aria-label="Offer letter">
+        <div class="side">
+          <p class="no" data-r>No. 001 of 2027</p>
+          <h1 data-r>Offer letter</h1>
+          <div class="facts">
+            <div data-r><small>Offered to</small><b>Deeksha Jagarlamudi</b></div>
+            <div data-r><small>Position</small><b class="role">Python AI Engineer</b><i>Previously HR. Switched the hard way.</i></div>
+            <div data-r><small>Starting</small><b>1 January 2027</b></div>
+            <div data-r><small>Joining bonus</small><b>One big, big chicken party</b><i>You gave up chicken until this job. I remember.</i></div>
           </div>
-          <div class="sigrow">
-            <span class="lab2">Accepted by</span>
-            <span class="sigline"><span class="sig hers" aria-hidden="true">Deekshu</span></span>
+        </div>
+        <div class="main">
+          <p class="dear" data-r>Dear Deekshu,</p>
+          <div class="cols">
+            <div data-r>
+              <p class="k">Why you</p>
+              <ul>
+                <li><b>You switched domains.</b> HR to Python and AI. That is never easy.</li>
+                <li><b>Office five days a week,</b> then class at 7 or 8 PM. Every night.</li>
+                <li><b>Hurdles at work and at home.</b> You stood your ground.</li>
+              </ul>
+            </div>
+            <div data-r>
+              <p class="k">Excuses on record</p>
+              <div class="slips">
+                <q>Suuuu, not interested. Let&rsquo;s start after dinner.</q>
+                <q>Suuuu please, it&rsquo;s Friday night.</q>
+                <q>Suuuu please, I have a headache.</q>
+              </div>
+              <p>All fair. You showed up anyway.</p>
+            </div>
           </div>
-          <div class="stamp" aria-hidden="true">
-            <svg viewBox="0 0 120 120">
-              <defs>
-                <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
-                  <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/>
-                  <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/>
-                </filter>
-                <path id="arcTop" d="M 18 60 A 42 42 0 0 1 102 60"/>
-                <path id="arcBot" d="M 13 60 A 47 47 0 0 0 107 60"/>
-              </defs>
-              <g filter="url(#ink)" fill="none" stroke="currentColor">
-                <circle cx="60" cy="60" r="57" stroke-width="3"/>
-                <circle cx="60" cy="60" r="33" stroke-width="1.2"/>
-                <g fill="currentColor" stroke="none" font-family="Besley, Georgia, serif" font-weight="700" text-anchor="middle">
-                  <text font-size="12.5" letter-spacing="2.4"><textPath href="#arcTop" startOffset="50%">ACCEPTED</textPath></text>
-                  <text font-size="9.5" letter-spacing="1.8"><textPath href="#arcBot" startOffset="50%">1 JANUARY</textPath></text>
-                  <text x="60" y="68" font-size="23">2027</text>
-                </g>
-              </g>
-            </svg>
+          <p class="note" data-r>I pushed you. Some evenings I practically tortured you into that class, and you still came with a smile and your whole heart. <strong>I am proud of you from the bottom of mine.</strong> So I am manifesting this for you, in writing, with your name on it. Walk into 2027 with your head held high. I want the absolute best for you, always.</p>
+          <div class="signs" data-r>
+            <span class="who"><small>Offered by</small><span class="line"><span class="sig">Your Suuuu</span></span></span>
+            <span class="who"><small>Accepted by</small><span class="line"><span class="sig hers" aria-hidden="true">Deekshu</span></span></span>
+            <button class="accept">Sign and accept</button>
           </div>
-          <button class="accept" id="accept">Sign and accept</button>
-          <p class="ps" id="ps"></p>
-          <span class="shade"></span>
+          <div class="stamp" aria-hidden="true"><svg><use href="#stampArt"/></svg></div>
+          <p class="ps"></p>
         </div>
       </article>
-    </div>
+
+      <!-- version B: the journey -->
+      <article class="sheet vb" aria-label="Offer letter">
+        <div class="top" data-r><span>Offer letter no. 001 of 2027</span><span>For Deeksha Jagarlamudi</span></div>
+        <h1 data-r>From HR to <em>Python AI Engineer.</em></h1>
+        <div class="path" data-r>
+          <div class="stop"><b>HR</b><span>where you started</span></div>
+          <div class="stop"><b>Office, five days a week</b><span>and still not done for the day</span></div>
+          <div class="stop"><b>Class at 7 or 8 PM</b><span>every night, hurdles and all</span></div>
+          <div class="stop"><b>Python AI Engineer</b><span>starting 1 January 2027</span></div>
+        </div>
+        <div class="low">
+          <div class="chat" data-r>
+            <small>Excuses on record</small>
+            <q>Suuuu, not interested. Let&rsquo;s start after dinner.</q>
+            <q>Suuuu please, it&rsquo;s Friday night.</q>
+            <q>Suuuu please, I have a headache.</q>
+            <q class="me">Class in 10 minutes, Deekshu.</q>
+            <p>And you came. Every single time.</p>
+          </div>
+          <div class="right">
+            <p class="dear" data-r>Dear Deekshu,</p>
+            <p class="note" data-r>Switching domains is never easy, and you did it anyway. I pushed you, some evenings I practically tortured you, and you still gave it your whole heart. <strong>I am proud of you from the bottom of mine.</strong> So I am manifesting this for you, in writing. You gave up chicken until this job, so the day it lands we throw a big, big chicken party. Walk into 2027 with your head held high. I want the absolute best for you, always.</p>
+            <div class="signs" data-r>
+              <span class="who"><small>Offered by</small><span class="line"><span class="sig">Your Suuuu</span></span></span>
+              <span class="who"><small>Accepted by</small><span class="line"><span class="sig hers" aria-hidden="true">Deekshu</span></span></span>
+              <button class="accept">Sign and accept</button>
+            </div>
+            <div class="stamp" aria-hidden="true"><svg><use href="#stampArt"/></svg></div>
+            <p class="ps"></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- version C: the tiles -->
+      <article class="sheet vc" aria-label="Offer letter">
+        <div class="t t1" data-r><h1>Offer letter, no. 001 of 2027</h1><b>Python AI Engineer</b><span>For Deeksha Jagarlamudi. Starts 1 January 2027.</span></div>
+        <div class="t t2" data-r><p class="big">HR to <em>AI</em></p><p class="cap">One domain switched. Never easy. You did it anyway.</p></div>
+        <div class="t t3" data-r><p class="big">0</p><p class="cap">chicken until the job lands. Then a big, big chicken party.</p></div>
+        <div class="t t4" data-r><p class="big">7 PM</p><p class="cap">class every night, after five office days a week</p></div>
+        <div class="t t5" data-r>
+          <p class="dear">Dear Deekshu,</p>
+          <p class="note">I pushed you. Some evenings I practically tortured you into that class, and you still came with your whole heart. <strong>I am proud of you from the bottom of mine.</strong> Walk into 2027 with your head held high. I want the absolute best for you, always.</p>
+          <p class="from">Your Suuuu</p>
+        </div>
+        <div class="t t6" data-r>
+          <p class="k">Excuses on record</p>
+          <div class="slips">
+            <q>Suuuu, not interested. Let&rsquo;s start after dinner.</q>
+            <q>Suuuu please, it&rsquo;s Friday night.</q>
+            <q>Suuuu please, I have a headache.</q>
+          </div>
+          <p class="cap">All fair. Hurdles at work and at home too. You showed up anyway, every single time.</p>
+        </div>
+        <div class="t t7" data-r>
+          <p>I am manifesting this one for you, in writing, with your name on it.</p>
+          <span class="who"><small>Accepted by</small><span class="line"><span class="sig hers" aria-hidden="true">Deekshu</span></span></span>
+          <button class="accept">Sign and accept</button>
+          <div class="stamp" aria-hidden="true"><svg><use href="#stampArt"/></svg></div>
+          <p class="ps"></p>
+        </div>
+      </article>
+
+    </div></div>
   </section>
 </main>
 
@@ -317,11 +510,22 @@
   function $(id) { return document.getElementById(id); }
   var env = $('env'), peek = $('peek'), flap = $('flap'), seal = $('seal'), rule = $('rule'), envScene = $('envScene'), letterScene = $('letterScene');
   var statusEl = $('status'), clock = $('clock'), hint = $('hint');
-  var sheet = $('sheet'), fold1 = $('fold1'), fold2 = $('fold2'), fold3 = $('fold3');
-  var accept = $('accept'), ps = $('ps');
+  var fit = $('fit'), canvas = $('canvas');
+  var VERSIONS = { a: 'Official', b: 'Journey', c: 'Tiles' };
+  var version = VERSIONS[params.get('v')] ? params.get('v') : 'a';
+  document.body.dataset.v = version;
+  function activeSheet() { return document.querySelector('.sheet.v' + version); }
 
-  // the letter peeking out of the envelope is the same printed form as the open sheet
-  peek.appendChild($('lh').cloneNode(true)).removeAttribute('id');
+  // laptop: the whole letter is one 1120 x 640 sheet scaled to fit the screen; phone: it stacks and scrolls
+  function fitSheet() {
+    if (innerWidth <= 760) { fit.style.width = fit.style.height = canvas.style.transform = ''; return; }
+    var k = Math.min((innerWidth - 32) / 1120, (innerHeight - 32) / 640, 1.3);
+    fit.style.width = 1120 * k + 'px'; fit.style.height = 640 * k + 'px';
+    canvas.style.transform = 'scale(' + k + ')';
+  }
+  addEventListener('resize', fitSheet);
+  fitSheet();
+
 
   var tries = 0;
   try { tries = parseInt(localStorage.getItem('earlyTries') || '0', 10) || 0; } catch (e) {}
@@ -443,7 +647,10 @@
     opened = true;
     clearInterval(idleTimer);
     env.classList.remove('ready', 'beckon');
-    if (tries > 0) ps.textContent = 'p.s. you tried to open this ' + tries + (tries === 1 ? ' time' : ' times') + ' before midnight.';
+    if (tries > 0) {
+      var note = 'p.s. you tried to open this ' + tries + (tries === 1 ? ' time' : ' times') + ' before midnight.';
+      document.querySelectorAll('.ps').forEach(function (el) { el.textContent = note; });
+    }
     if (!canAnimate) { showSheet(); return; }
 
     // 1. the letter slides clear of the envelope, the envelope drops away
@@ -458,40 +665,65 @@
       { duration: 820, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
 
     lift.onfinish = function () {
-      // 2. that same sheet grows into place, 3. the two lower folds swing open
+      // 2. that sheet grows into the full offer letter, 3. its parts arrive in reading order
       var from = peek.getBoundingClientRect();
       showSheet();
-      var to = fold1.getBoundingClientRect();
-      var s = from.width / to.width;
-      fold1.animate([
-        { transform: 'translate(' + (from.left - to.left) + 'px,' + (from.top - to.top) + 'px) scale(' + s + ')' },
-        { transform: 'none' }
-      ], { duration: 780, easing: EXPO });
-      unfold(fold2, 520);
-      unfold(fold3, 980);
+      var to = fit.getBoundingClientRect();
+      var h = Math.min(to.height, innerHeight);
+      fit.style.transformOrigin = '0 0';
+      fit.animate([
+        { transform: 'translate(' + (from.left - to.left) + 'px,' + (from.top - to.top) + 'px) scale(' + (from.width / to.width) + ',' + (from.height / h) + ')', opacity: .9 },
+        { transform: 'none', opacity: 1 }
+      ], { duration: 820, easing: EXPO });
+      reveal(380);
     };
   }
 
-  function unfold(el, delay) {
-    el.animate([
-      { transform: 'rotateX(-92deg)', opacity: 0 },
-      { opacity: 1, offset: .12 },
-      { transform: 'none', opacity: 1 }
-    ], { duration: 900, delay: delay, easing: QUINT, fill: 'backwards' });
-    el.querySelector('.shade').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, delay: delay, easing: QUINT, fill: 'backwards' });
+  function reveal(delay) {
+    if (!canAnimate) return;
+    var sheet = activeSheet();
+    sheet.querySelectorAll('[data-r]').forEach(function (el, n) {
+      el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 700, delay: delay + n * 75, easing: QUINT, fill: 'backwards' });
+    });
+    var line = sheet.querySelector('.path');
+    if (line) line.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 1500, delay: delay + 300, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'backwards' });
   }
 
-  accept.addEventListener('click', function () {
-    if (sheet.classList.contains('accepted')) return;
-    sheet.classList.add('accepted');
-    accept.textContent = 'Accepted. Welcome to 2027, Deekshu.';
-    accept.disabled = true;
-    setTimeout(function () {
-      if (navigator.vibrate) { try { navigator.vibrate(35); } catch (e) {} }
-      if (canAnimate) sheet.animate([{ transform: 'translateY(3px)' }, { transform: 'none' }], { duration: 260, easing: QUINT });
-      salvo(9, 2200);
-    }, reduced ? 0 : 1150);
+  document.querySelectorAll('.accept').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var sheet = btn.closest('.sheet');
+      if (sheet.classList.contains('accepted')) return;
+      sheet.classList.add('accepted');
+      btn.textContent = 'Accepted. Welcome to 2027.';
+      btn.disabled = true;
+      setTimeout(function () {
+        if (navigator.vibrate) { try { navigator.vibrate(35); } catch (e) {} }
+        if (canAnimate) sheet.animate([{ transform: 'translateY(3px)' }, { transform: 'none' }], { duration: 260, easing: QUINT });
+        salvo(9, 2200);
+      }, reduced ? 0 : 1150);
+    });
   });
+
+  // only you see this: version switcher on ?preview links (add &open to skip straight to the letter)
+  if (preview) {
+    var bar = document.createElement('div');
+    bar.className = 'picker';
+    Object.keys(VERSIONS).forEach(function (key, n) {
+      var b = document.createElement('button');
+      b.textContent = (n + 1) + ' ' + VERSIONS[key];
+      b.setAttribute('aria-pressed', key === version);
+      b.onclick = function () {
+        version = key; document.body.dataset.v = key;
+        bar.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        params.set('v', key); history.replaceState(null, '', '?' + params.toString().replace(/=(&|$)/g, '$1'));
+        if (!letterScene.hidden) { window.scrollTo(0, 0); reveal(0); }
+      };
+      bar.appendChild(b);
+    });
+    document.body.appendChild(bar);
+    if (params.has('open')) { opened = true; unlocked = true; clearInterval(idleTimer); showSheet(); reveal(100); }
+  }
 
   /* ---------- sky ---------- */
   var stars = $('stars'), sx = stars.getContext('2d');
