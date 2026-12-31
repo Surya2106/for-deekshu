@@ -51,7 +51,6 @@
   }
   canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   #stars { z-index: 0; }
-  #gl { z-index: 2; }
   #fx { z-index: 3; }
   main { position: relative; z-index: 1; }
 
@@ -361,26 +360,13 @@
     .ch { font-size: clamp(13.5px, 3.9vw, 17px); }
     .stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 40%) auto; align-content: center; gap: 1.1em; padding: 3.4em 1em 1.2em; }
     .ch.solo .stage { grid-template-rows: auto; }
-    .ch .gfx { order: -1; font-size: .78em; height: 100%; }
+    .ch .gfx { order: -1; font-size: .62em; height: 100%; }
     .card { padding: 1.4em 1.3em 1.5em 1.8em; }
     .ch h2 { font-size: 1.45em; }
     .ln { font-size: 1em; line-height: 1.36; }
     .ln.gap { margin-top: .7em; }
     .tilt { transform: none; }
   }
-
-  /* real 3D layer active: the 2D stand-ins step aside but keep their place */
-  .glh, .glh * { visibility: hidden !important; }
-  .glh, .gl .tilt { transform: none !important; }
-  .gl .env > span { opacity: 0 !important; }
-  .gl .glasses { font-size: inherit; width: 9em; height: 9em; opacity: 1; transform: none; color: transparent; }
-  .gl .streak { background: none; box-shadow: none; justify-items: center; text-align: center; }
-  .gl .streak .cells { width: 22em; height: 11em; }
-  .gl .feast .board { transform: translateY(-1em); }
-  /* letter pages unfold as each chapter arrives */
-  .ch .card { transform-origin: 50% 0; transform: perspective(1500px) rotateX(calc((1 - var(--e, 1)) * -82deg)); opacity: calc(var(--e, 1) * 1.8); }
-  .ch .card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-    background: linear-gradient(180deg, oklch(0.2 0.06 288 / .5), transparent 70%); opacity: calc(1 - var(--e, 1)); }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
@@ -389,7 +375,6 @@
 </head>
 <body data-v="a">
 <canvas id="stars" aria-hidden="true"></canvas>
-<canvas id="gl" aria-hidden="true"></canvas>
 
 <main>
   <section class="scene" id="envScene">
@@ -822,8 +807,6 @@ me = <span class="cl">Deekshu</span>()
   var statusEl = $('status'), clock = $('clock'), hint = $('hint');
   var story = $('story'), prog = $('prog');
   var chs = Array.prototype.slice.call(document.querySelectorAll('.ch'));
-  window.__story = { chs: chs, env: env, envScene: envScene, letterScene: letterScene, rule: rule };
-  function gl3() { return window.__env3d; }
   function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
 
   /* soft generated sounds, no audio files */
@@ -878,9 +861,7 @@ me = <span class="cl">Deekshu</span>()
     clock: function (p, ch) {
       var q = clamp01((p - 0.1) / 0.68), mins = Math.round((9 + q * 11) * 60 / 5) * 5, h = Math.floor(mins / 60), m = mins % 60;
       ch.querySelector('.now').textContent = ((h + 11) % 12 + 1) + ':' + (m < 10 ? '0' : '') + m + (h < 12 ? ' AM' : ' PM');
-      var where = h < 18 ? 'Office' : h < 19 ? 'Home' : 'Class';
-      ch.querySelector('.where').textContent = where;
-      if (gl3()) ch.querySelector('.now').textContent += ', ' + where;
+      ch.querySelector('.where').textContent = h < 18 ? 'Office' : h < 19 ? 'Home' : 'Class';
     },
     code: typeTo,
     hello: typeTo,
@@ -933,8 +914,6 @@ me = <span class="cl">Deekshu</span>()
       var span = r.height - vh, p = span > 40 ? clamp01(-r.top / span) : (r.top < vh * 0.5 ? 1 : 0);
       if (reduced) p = 1;
       ch.style.setProperty('--p', p.toFixed(4));
-      ch.style.setProperty('--e', (reduced ? 1 : clamp01((vh - r.top) / (vh * 0.8))).toFixed(4));
-      ch._p = p;
       ch._ats.forEach(function (el) {
         var on = p >= +el.dataset.at;
         if (on !== el.classList.contains('on')) { el.classList.toggle('on', on); if (on && el.dataset.snd) snd(el.dataset.snd); }
@@ -999,7 +978,6 @@ me = <span class="cl">Deekshu</span>()
     hint.textContent = 'Break the seal';
     rule.textContent = 'It\u2019s midnight, open me';
     env.classList.add('ready');
-    if (gl3()) gl3().setReady(true);
     if (celebrate) {
       if (canAnimate) clock.animate([{ transform: 'scale(.6)', opacity: 0, filter: 'blur(8px)' }, { transform: 'none', opacity: 1, filter: 'blur(0)' }], { duration: 900, easing: EXPO });
       salvo(10, 2600);
@@ -1032,7 +1010,6 @@ me = <span class="cl">Deekshu</span>()
       tries++;
       try { localStorage.setItem('earlyTries', String(tries)); } catch (e) {}
       env.classList.remove('shake'); void env.offsetWidth; env.classList.add('shake');
-      if (gl3()) gl3().shake();
       if (navigator.vibrate) { try { navigator.vibrate(25); } catch (e) {} }
       hint.textContent = nudges[(tries - 1) % nudges.length];
       hint.classList.add('nudge');
@@ -1062,7 +1039,6 @@ me = <span class="cl">Deekshu</span>()
       return;
     }
     wake(); snd('crack');
-    if (gl3()) { gl3().setReady(false); gl3().breakSeal(); }
     if (navigator.vibrate) { try { navigator.vibrate(30); } catch (e) {} }
     var fall = { duration: 760, delay: 140, easing: 'cubic-bezier(.5,0,.9,.5)', fill: 'forwards' };
     seal.animate([{ scale: 1 }, { scale: 1.14 }, { scale: 1 }], { duration: 220 });
@@ -1073,7 +1049,7 @@ me = <span class="cl">Deekshu</span>()
     setTimeout(function () { flap.classList.add('open'); }, 620 + 550);   // past 90 degrees: show the inside face, tuck behind the letter
     say('2026 saw how hard you worked');
     setTimeout(function () { say('2027 is replying'); }, 2300);
-    setTimeout(function () { env.classList.add('half'); if (gl3()) gl3().peek(); }, 3300);
+    setTimeout(function () { env.classList.add('half'); }, 3300);
     setTimeout(function () { env.classList.add('beckon'); hint.textContent = 'Tap the letter'; stage = 2; }, 4400);
   }
 
@@ -1092,11 +1068,6 @@ me = <span class="cl">Deekshu</span>()
       $('ps').textContent = note;
     }
     if (!canAnimate) { showSheet(); return; }
-    if (gl3()) {
-      statusEl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' });
-      gl3().open(function () { showSheet(); queue(); });
-      return;
-    }
 
     // 1. the letter slides clear of the envelope, the envelope drops away
     var cur = new DOMMatrix(getComputedStyle(peek).transform).m42;
@@ -1212,6 +1183,5 @@ me = <span class="cl">Deekshu</span>()
   }
 })();
 </script>
-<script type="module" src="scene3d.js"></script>
 </body>
 </html>
