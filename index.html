@@ -819,7 +819,7 @@ me = <span class="cl">Deekshu</span>()
   var params = new URLSearchParams(location.search);
   var pv = params.get('preview');           // ?preview  -> unlocked now   |   ?preview=10 -> midnight in 10 seconds
   var preview = pv !== null;
-  var target = new Date(2027, 0, 1, 0, 0, 0).getTime();   // midnight on her own phone
+  var target = Date.UTC(2026, 11, 31, 18, 30, 0);          // 1 Jan 2027, 00:00 IST, whatever timezone the phone is set to
   if (preview) target = Date.now() + (parseFloat(pv) > 0 ? parseFloat(pv) * 1000 : -6000);
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var canAnimate = !reduced && typeof Element.prototype.animate === 'function';
