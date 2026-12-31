@@ -391,6 +391,81 @@
     .tilt { transform: none; }
   }
 
+
+  /* small surprise: floating gift that reveals the voice note */
+  .tease { margin-top: 1.2em; display: inline-flex; align-items: center; gap: .7em; border: 0; background: none; padding: .2em 0; cursor: pointer;
+    font: 700 1.25em/1.2 var(--pen-face); color: var(--stamp); touch-action: manipulation; }
+  .tease[hidden] { display: none; }
+  .tease .g { font-size: 2em; line-height: 1; display: inline-block; animation: bob 2.4s ease-in-out infinite; filter: drop-shadow(0 .25em .3em oklch(0.3 0.1 290 / .25)); }
+  .tease:focus-visible { outline: 2px solid var(--stamp); outline-offset: 4px; border-radius: .5em; }
+  .tease.gone { animation: teaseOut .45s cubic-bezier(.16,1,.3,1) forwards; }
+  .voice.pop { animation: popIn .6s cubic-bezier(.16,1,.3,1) both; }
+  @keyframes bob { 0%,100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-.32em) rotate(6deg); } }
+  @keyframes teaseOut { to { opacity: 0; transform: translateY(-.8em) scale(.8); } }
+  @keyframes popIn { from { opacity: 0; transform: translateY(.6em) scale(.85); } }
+
+  /* one more thing: the gift box after she signs */
+  .more { margin-top: 1.3em; }
+  .more[hidden] { display: none; }
+  .more.pop { animation: popIn .7s cubic-bezier(.16,1,.3,1) both; }
+  .giftScene { position: fixed; inset: 0; z-index: 6; display: grid; place-items: center; align-content: center; gap: 1.6em; padding: 1.5em; text-align: center;
+    background: radial-gradient(60% 45% at 50% 50%, var(--night-glow) 0%, var(--night) 75%); color: var(--sheet);
+    opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility 0s linear .5s; font-size: clamp(16px, 4.4vw, 21px); }
+  .giftScene.show { opacity: 1; visibility: visible; transition: opacity .5s ease; }
+  .giftScene .lead { font: 700 1.5em/1.2 var(--print-face); margin: 0; text-wrap: balance; transition: opacity .4s ease; }
+  .giftScene .tap { font: 400 1.05em/1.3 var(--pen-face); margin: 0; color: var(--marigold); transition: opacity .3s ease; }
+  .giftScene.opened .lead, .giftScene.opened .tap { opacity: 0; }
+  .gbox { position: relative; font-size: 1.25em; margin-top: 1.4em; width: 9em; height: 8.6em; border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation;
+    animation: floaty 3.2s ease-in-out infinite; -webkit-tap-highlight-color: transparent; }
+  .gbox:focus-visible { outline: 2px solid var(--marigold); outline-offset: 10px; border-radius: .6em; }
+  .gbox i { position: absolute; display: block; }
+  .gbox .shadow { left: 12%; right: 12%; bottom: -1.5em; height: .9em; border-radius: 50%; background: oklch(0.1 0.05 290 / .55); filter: blur(6px); animation: shade 3.2s ease-in-out infinite; }
+  .gbox .base { left: 6%; right: 6%; bottom: 0; height: 66%; border-radius: .35em;
+    background: linear-gradient(100deg, oklch(0.86 0.15 88) 0%, oklch(0.78 0.16 80) 45%, oklch(0.66 0.14 70) 100%);
+    box-shadow: inset 0 -.5em .9em oklch(0.5 0.12 65 / .45), inset 0 .5em .5em oklch(0.4 0.1 60 / .35); }
+  .gbox .base::before, .gbox .lid::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 20%; translate: -50% 0;
+    background: linear-gradient(90deg, oklch(0.58 0.22 22), oklch(0.48 0.2 20)); }
+  .gbox .lidwrap { left: 0; right: 0; top: 14%; height: 24%; transform-origin: 50% 100%; }
+  .gbox .lid { inset: 0; border-radius: .35em;
+    background: linear-gradient(100deg, oklch(0.9 0.15 90) 0%, oklch(0.82 0.16 82) 45%, oklch(0.7 0.15 72) 100%);
+    box-shadow: 0 .25em .4em oklch(0.3 0.1 60 / .35); }
+  .gbox .bow { left: 50%; top: -78%; width: 56%; height: 80%; translate: -50% 0;
+    background: radial-gradient(circle at 50% 92%, oklch(0.5 0.21 21) 0 .42em, transparent .45em); }
+  .gbox .bow::before, .gbox .bow::after { content: ""; position: absolute; bottom: 6%; width: 50%; height: 78%; box-sizing: border-box;
+    border: .42em solid oklch(0.56 0.22 22); border-radius: 50% 50% 46% 46%; }
+  .gbox .bow::before { right: 50%; transform: rotate(-38deg); transform-origin: 100% 100%; }
+  .gbox .bow::after { left: 50%; transform: rotate(38deg); transform-origin: 0 100%; }
+  .gbox .glow { left: 10%; right: 10%; bottom: 60%; height: 0; border-radius: 50% 50% 0 0;
+    background: linear-gradient(0deg, oklch(0.95 0.12 95 / .9), transparent); opacity: 0; }
+  .giftScene.opened .gbox { animation: none; cursor: default; }
+  .giftScene.opened .gbox .shadow { animation: none; }
+  .giftScene.shake .gbox { animation: shakeBox .55s ease-in-out; }
+  .giftScene.opened .lidwrap { animation: lidFly 1.5s cubic-bezier(.16,1,.3,1) forwards; }
+  .giftScene.opened .glow { animation: glowUp 1.6s ease-out forwards; }
+  .tada { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; padding: 0 1.4em; pointer-events: none; }
+  .tada > * { opacity: 0; margin: 0; }
+  .tada .big { font: 800 3.2em/1 var(--print-face); color: var(--marigold); letter-spacing: -.02em; }
+  .tada .q { font: 700 1.35em/1.25 var(--print-face); margin-top: .9em; text-wrap: balance; }
+  .tada .a { font: 400 1.3em/1.35 var(--pen-face); margin-top: .6em; color: var(--marigold); text-wrap: balance; }
+  .giftScene.opened .gbox { transition: transform 1s cubic-bezier(.16,1,.3,1) .9s, opacity .8s ease .9s; transform: translateY(-34vh) scale(.5); opacity: 0; }
+  .giftScene.opened .tada .big { animation: tadaIn .8s cubic-bezier(.16,1,.3,1) .55s forwards; }
+  .giftScene.opened .tada .q { animation: popIn2 .7s cubic-bezier(.16,1,.3,1) 1.7s forwards; }
+  .giftScene.opened .tada .a { animation: popIn2 .7s cubic-bezier(.16,1,.3,1) 2.6s forwards; }
+  .giftScene .back { position: absolute; left: 50%; bottom: max(1.6em, env(safe-area-inset-bottom)); translate: -50% 0; background: none; color: var(--sheet);
+    box-shadow: inset 0 0 0 1.5px currentColor; font-size: .85em; opacity: 0; pointer-events: none; transition: opacity .5s ease 3.6s; }
+  .giftScene.opened .back { opacity: .85; pointer-events: auto; }
+  @keyframes floaty { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-.9em) rotate(2deg); } }
+  @keyframes shade { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.8); opacity: .6; } }
+  @keyframes shakeBox { 0%,100% { transform: rotate(0); } 20% { transform: rotate(-7deg); } 40% { transform: rotate(7deg); } 60% { transform: rotate(-5deg); } 80% { transform: rotate(5deg); } }
+  @keyframes lidFly { 0% { transform: none; opacity: 1; } 100% { transform: translate(3em, -46vh) rotate(38deg); opacity: 0; } }
+  @keyframes glowUp { 0% { height: 0; opacity: 0; } 30% { height: 9em; opacity: 1; } 100% { height: 14em; opacity: 0; } }
+  @keyframes tadaIn { from { opacity: 0; transform: scale(.4) rotate(-8deg); } to { opacity: 1; transform: none; } }
+  @keyframes popIn2 { from { opacity: 0; transform: translateY(.7em); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .giftScene.opened .tada > * { opacity: 1; }
+    .giftScene.opened .gbox { opacity: 0; }
+    .giftScene.opened .back { opacity: .85; }
+  }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
   }
@@ -742,6 +817,7 @@ me = <span class="cl">Deekshu</span>()
             <p class="ln gap">I really do believe and hope you do the best in your life and give your 100% so that you will be proud of yourself and make your family proud</p>
             <p class="ln gap"><strong>I want the absolute best for you and I always want you to hold your head high</strong></p>
             </div>
+            <button class="tease" id="voiceGift" hidden><span class="g" aria-hidden="true">🎁</span><span>A small surprise for you</span></button>
             <button class="pill voice" id="voiceBtn" hidden>Hear it in my voice</button>
             <p class="voice-todo" id="voiceTodo" hidden>Voice message slot, add voice.mp3 to the repo and a play button appears here</p>
             <audio id="voice" preload="none"></audio>
@@ -800,9 +876,25 @@ me = <span class="cl">Deekshu</span>()
             </div>
             <div class="stamp" aria-hidden="true"><svg><use href="#stampArt"/></svg></div>
             <p class="ps" id="ps"></p>
+            <button class="pill more" id="moreBtn" hidden>One more thing</button>
           </div>
         </div>
       </section>
+
+      <div class="giftScene" id="giftScene" role="dialog" aria-modal="true" aria-label="One more thing" aria-hidden="true">
+        <p class="lead">One more thing for you Deekshu</p>
+        <button class="gbox" id="gbox" aria-label="Open the gift">
+          <i class="shadow"></i><i class="glow"></i><i class="base"></i>
+          <i class="lidwrap"><i class="lid"></i><i class="bow"></i></i>
+        </button>
+        <p class="tap">Tap the gift to open it</p>
+        <div class="tada" aria-live="polite">
+          <p class="big">Tada!</p>
+          <p class="q">Waiting for your gift?</p>
+          <p class="a">Wait for a few more days and collect it on Monday</p>
+        </div>
+        <button class="pill back" id="giftBack">Back to the letter</button>
+      </div>
 
     </div>
   </section>
@@ -967,9 +1059,18 @@ me = <span class="cl">Deekshu</span>()
   // your voice message: drop voice.mp3 next to index.html and the play button shows up
   var voice = $('voice'), voiceBtn = $('voiceBtn');
   fetch('voice.mp3', { method: 'HEAD' }).then(function (r) {
-    if (r.ok) { voice.src = 'voice.mp3'; voiceBtn.hidden = false; }
+    if (r.ok) { voice.src = 'voice.mp3'; $('voiceGift').hidden = false; }
     else if (preview) $('voiceTodo').hidden = false;
   }).catch(function () { if (preview) $('voiceTodo').hidden = false; });
+  $('voiceGift').onclick = function () {
+    var g = this;
+    snd('pop');
+    var pr = voice.play(); if (pr && pr.catch) pr.catch(function () {});   // start inside the tap so phones allow it
+    g.classList.add('gone');
+    setTimeout(function () {
+      g.hidden = true; voiceBtn.hidden = false; voiceBtn.classList.add('pop');
+    }, reduced ? 0 : 380);
+  };
   voiceBtn.onclick = function () { if (voice.paused) voice.play(); else voice.pause(); };
   voice.onplay = function () { voiceBtn.classList.add('playing'); voiceBtn.textContent = 'Pause'; };
   voice.onpause = voice.onended = function () { voiceBtn.classList.remove('playing'); voiceBtn.textContent = 'Hear it in my voice'; };
@@ -1138,8 +1239,32 @@ me = <span class="cl">Deekshu</span>()
       if (navigator.vibrate) { try { navigator.vibrate(35); } catch (e) {} }
       salvo(9, 2200);
       setTimeout(function () { snd('chime'); }, 350);
+      setTimeout(function () {
+        var m = $('moreBtn'); m.hidden = false; m.classList.add('pop');
+        docH = 0;
+        try { m.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); } catch (e) {}
+      }, reduced ? 0 : 2600);
     }, reduced ? 0 : 1150);
   });
+
+  // one more thing: the gift box
+  var giftScene = $('giftScene');
+  $('moreBtn').onclick = function () {
+    giftScene.classList.add('show'); giftScene.setAttribute('aria-hidden', 'false');
+    snd('pop');
+  };
+  $('gbox').onclick = function () {
+    if (giftScene.classList.contains('opened') || giftScene.classList.contains('shake')) return;
+    giftScene.classList.add('shake'); snd('key');
+    setTimeout(function () {
+      giftScene.classList.remove('shake'); giftScene.classList.add('opened');
+      this.disabled = true;
+      snd('thump');
+      if (navigator.vibrate) { try { navigator.vibrate(30); } catch (e) {} }
+      setTimeout(function () { snd('chime'); salvo(7, 1800); }, 500);
+    }.bind(this), reduced ? 0 : 560);
+  };
+  $('giftBack').onclick = function () { giftScene.classList.remove('show'); giftScene.setAttribute('aria-hidden', 'true'); };
 
   // only you: ?preview&open skips the envelope
   if (preview && params.has('open')) { opened = true; unlocked = true; clearInterval(idleTimer); showSheet(); queue(); }
