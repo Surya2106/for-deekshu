@@ -368,20 +368,6 @@
     .tilt { transform: none; }
   }
 
-  /* pre-rendered realistic scenes, drawn frame by frame */
-  .seq { display: none; position: relative; inset: auto; width: min(100%, 31em); height: auto; aspect-ratio: 1; }
-  @media (max-width: 820px) { .gfx.has-seq > .seq { width: auto; height: 100%; max-width: 100%; } }
-  .gfx.has-seq { display: block; text-align: center; }
-  .gfx.has-seq > * { display: none; }
-  .gfx.has-seq > .seq { display: block; margin: 0 auto; }
-  .envseq { position: absolute; inset: auto; left: 50%; top: 50%; width: calc(var(--w) * 1.85); height: calc(var(--w) * 1.85); translate: -50% -56%; pointer-events: none; display: none; }
-  .env.has-seq { filter: none; }
-  .env.has-seq > span { opacity: 0 !important; }
-  .env.has-seq > .envseq { display: block; }
-  .env.has-seq.ready { animation: none; }
-  .env.has-seq.ready > .envseq { animation: sealglow 1.8s ease-in-out infinite; }
-  @keyframes sealglow { 50% { filter: drop-shadow(0 0 22px oklch(0.82 0.16 84 / .75)); } }
-
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
   }
@@ -407,12 +393,11 @@
         <span class="rule" id="rule">Do not open before midnight</span>
       </span>
       <span class="seal" id="seal" aria-hidden="true"><b>D</b><b>D</b></span>
-      <canvas class="envseq" id="envSeq" width="600" height="600" aria-hidden="true"></canvas>
     </button>
 
     <div class="status" id="status">
       <div class="clock" id="clock" role="timer" aria-label="Time left until midnight"></div>
-      <div class="hint" id="hint" aria-live="polite">Do not open before midnight</div>
+      <div class="hint" id="hint" aria-live="polite">until 2027</div>
     </div>
   </section>
 
@@ -917,54 +902,6 @@ me = <span class="cl">Deekshu</span>()
     ch._ats = Array.prototype.slice.call(ch.querySelectorAll('[data-at]'));
   });
 
-  /* ---------- pre-rendered frame sequences (seq/manifest.json lists what exists; anything missing keeps its 2D scene) ---------- */
-  var SEQ = { 'switch': 'badge', hello: 'hello', clock: 'clock', code: 'code', quiz: 'quiz', swag: 'swag', chat: 'chat', strict: 'strict', next: 'ring', streak: 'streak', feast: 'feast', manifest: 'manifest', crown: 'crown' };
-  var envSeq = null, seqVer = '';
-  function pad3(n) { return (n < 10 ? '00' : n < 100 ? '0' : '') + n; }
-  function loadSeq(q, from, to) {
-    for (var k = from; k <= to; k++) (function (k) {
-      if (q.imgs[k]) return;
-      var im = new Image(); q.imgs[k] = im;
-      im.onload = function () { im._ok = true; if (q.onframe) q.onframe(k); };
-      im.src = 'seq/' + q.name + '/' + pad3(k) + '.webp?v=' + seqVer;
-    })(k);
-  }
-  function drawSeq(q, k) {
-    k = Math.max(1, Math.min(q.n, k));
-    while (k > 1 && !(q.imgs[k] && q.imgs[k]._ok)) k--;
-    if (k === q.last || !(q.imgs[k] && q.imgs[k]._ok)) return;
-    q.last = k;
-    q.ctx.clearRect(0, 0, q.canvas.width, q.canvas.height);
-    q.ctx.drawImage(q.imgs[k], 0, 0, q.canvas.width, q.canvas.height);
-  }
-  fetch('seq/manifest.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (have) {
-    seqVer = have._v || '';
-    chs.forEach(function (ch) {
-      var name = SEQ[ch.dataset.scene], gfx = ch.querySelector('.gfx');
-      if (!name || !have[name] || !gfx) return;
-      var c = document.createElement('canvas'); c.className = 'seq'; c.width = c.height = 600;
-      gfx.appendChild(c);
-      var q = ch._seq = { name: name, n: have[name], imgs: [], canvas: c, ctx: c.getContext('2d'), last: 0 };
-      q.onframe = function (k) { if (k === 1) { gfx.classList.add('has-seq'); } queue(); };
-      loadSeq(q, 1, 1);
-    });
-    if (have.envelope) {
-      var c = $('envSeq');
-      envSeq = { name: 'envelope', n: have.envelope, imgs: [], canvas: c, ctx: c.getContext('2d'), last: 0 };
-      envSeq.onframe = function (k) { if (k === 1) { env.classList.add('has-seq'); drawSeq(envSeq, 1); } };
-      loadSeq(envSeq, 1, envSeq.n);
-    }
-    queue();
-  }).catch(function () {});
-  function playEnv(ms) {
-    var t0 = performance.now();
-    (function step(now) {
-      var f = Math.min(1, (now - t0) / ms);
-      drawSeq(envSeq, 1 + Math.round(f * (envSeq.n - 1)));
-      if (f < 1) requestAnimationFrame(step);
-    })(t0);
-  }
-
   var ticking = false;
   function paint() {
     ticking = false;
@@ -973,7 +910,6 @@ me = <span class="cl">Deekshu</span>()
     prog.style.transform = 'scaleX(' + clamp01(scrollY / Math.max(1, document.documentElement.scrollHeight - vh)) + ')';
     chs.forEach(function (ch) {
       var r = ch.getBoundingClientRect();
-      if (ch._seq && !ch._seq.req && r.top < vh * 2.6 && r.bottom > -vh) { ch._seq.req = true; loadSeq(ch._seq, 2, ch._seq.n); }
       if (r.bottom < -80 || r.top > vh + 80) return;
       var span = r.height - vh, p = span > 40 ? clamp01(-r.top / span) : (r.top < vh * 0.5 ? 1 : 0);
       if (reduced) p = 1;
@@ -984,7 +920,6 @@ me = <span class="cl">Deekshu</span>()
       });
       var fn = scenes[ch.dataset.scene];
       if (fn) fn(p, ch);
-      if (ch._seq) drawSeq(ch._seq, 1 + Math.round(clamp01((p - 0.08) / 0.7) * (ch._seq.n - 1)));
     });
   }
   function queue() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
@@ -1079,7 +1014,7 @@ me = <span class="cl">Deekshu</span>()
       hint.textContent = nudges[(tries - 1) % nudges.length];
       hint.classList.add('nudge');
       clearTimeout(hintTimer);
-      hintTimer = setTimeout(function () { hint.textContent = 'Do not open before midnight'; hint.classList.remove('nudge'); }, 2600);
+      hintTimer = setTimeout(function () { hint.textContent = 'until 2027'; hint.classList.remove('nudge'); }, 2600);
       return;
     }
     if (stage === 0) breakSeal();
@@ -1104,7 +1039,6 @@ me = <span class="cl">Deekshu</span>()
       return;
     }
     wake(); snd('crack');
-    if (envSeq && envSeq.last) playEnv(3600);
     if (navigator.vibrate) { try { navigator.vibrate(30); } catch (e) {} }
     var fall = { duration: 760, delay: 140, easing: 'cubic-bezier(.5,0,.9,.5)', fill: 'forwards' };
     seal.animate([{ scale: 1 }, { scale: 1.14 }, { scale: 1 }], { duration: 220 });
@@ -1134,14 +1068,6 @@ me = <span class="cl">Deekshu</span>()
       $('ps').textContent = note;
     }
     if (!canAnimate) { showSheet(); return; }
-    if (envSeq && envSeq.last) {
-      statusEl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' });
-      envSeq.canvas.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(18%) scale(2.3)', opacity: 0 }], { duration: 760, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' }).onfinish = function () {
-        showSheet(); queue();
-        chs[0].querySelector('.card').animate([{ opacity: 0, transform: 'scale(.86)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: EXPO });
-      };
-      return;
-    }
 
     // 1. the letter slides clear of the envelope, the envelope drops away
     var cur = new DOMMatrix(getComputedStyle(peek).transform).m42;
