@@ -379,7 +379,7 @@
     .ln { filter: none; transition: opacity .45s ease, transform .55s var(--out-quint); }
     .card { box-shadow: 0 .7em 1.5em oklch(0.08 0.05 290 / .5); }
     .win, .phone, .badge > div, .dial, .board, .streak { box-shadow: 0 .8em 1.6em oklch(0.05 0.04 290 / .55); }
-    .env { filter: none; }
+    /* keep the envelope's drop-shadow here: without a filter WebKit (every iPhone browser) fails to paint the envelope body while it floats */
     .ch { font-size: clamp(13.5px, 3.9vw, 17px); }
     .stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 40%) auto; align-content: center; gap: 1.1em; padding: 3.4em 1em 1.2em; }
     .ch.solo .stage { grid-template-rows: auto; }
